@@ -1,0 +1,131 @@
+export type Range = "24h" | "7d" | "14d" | "30d";
+export const RANGES: { value: Range; label: string; hours: number }[] = [
+  { value: "24h", label: "24 hours", hours: 24 },
+  { value: "7d", label: "7 days", hours: 24 * 7 },
+  { value: "14d", label: "14 days", hours: 24 * 14 },
+  { value: "30d", label: "30 days", hours: 24 * 30 },
+];
+export const isRange = (v: unknown): v is Range => RANGES.some((r) => r.value === v);
+
+export type Album = { title: string; tracks: string[] };
+export type Artist = {
+  slug: string; name: string; genre: string; tags: string[]; bio: string;
+  links: { label: string; url: string }[]; similar: string[]; albums: Album[]; favs: string[];
+};
+export type Scrobble = { artist: string; album: string; track: string; ts: number };
+
+const RAW: [string, string, string[]][] = [
+  ["Phoebe Bridgers", "Indie", ["singer-songwriter", "indie folk", "sad"]],
+  ["Radiohead", "Alternative", ["alternative rock", "experimental", "british"]],
+  ["Taylor Swift", "Pop", ["pop", "singer-songwriter", "country"]],
+  ["Kendrick Lamar", "Hip-Hop", ["hip-hop", "rap", "conscious"]],
+  ["Björk", "Electronic", ["electronic", "art pop", "icelandic"]],
+  ["Fleetwood Mac", "Rock", ["classic rock", "soft rock", "70s"]],
+  ["Frank Ocean", "R&B", ["r&b", "soul", "alternative"]],
+  ["Mitski", "Indie", ["indie rock", "singer-songwriter", "art rock"]],
+  ["Daft Punk", "Electronic", ["house", "french", "dance"]],
+  ["Lana Del Rey", "Pop", ["dream pop", "baroque pop", "singer-songwriter"]],
+  ["Arctic Monkeys", "Rock", ["indie rock", "british", "garage"]],
+  ["SZA", "R&B", ["r&b", "neo soul", "pop"]],
+  ["Bon Iver", "Indie", ["indie folk", "experimental", "chamber"]],
+  ["Billie Eilish", "Pop", ["pop", "electropop", "dark pop"]],
+  ["The Strokes", "Rock", ["garage rock", "indie", "nyc"]],
+  ["Tyler, the Creator", "Hip-Hop", ["hip-hop", "neo soul", "producer"]],
+  ["Caroline Polachek", "Pop", ["art pop", "synth-pop", "experimental"]],
+  ["Tame Impala", "Psychedelic", ["psychedelic", "synth", "australian"]],
+  ["Rosalía", "Latin", ["flamenco", "latin pop", "experimental"]],
+  ["Joni Mitchell", "Folk", ["folk", "singer-songwriter", "70s"]],
+  ["Beach House", "Indie", ["dream pop", "shoegaze", "baltimore"]],
+  ["Massive Attack", "Electronic", ["trip-hop", "bristol", "downtempo"]],
+  ["Solange", "R&B", ["r&b", "soul", "art"]],
+  ["Big Thief", "Folk", ["indie folk", "americana", "singer-songwriter"]],
+];
+const WORDS = ["Midnight","Glass","River","Neon","Velvet","Echo","Paper","Golden","Static","Summer","Hollow","Satellite","Ivory","Wild","Quiet","Silver","Orbit","Bloom","Ghost","Motion","Honey","Cinder","Northern","Blue"];
+const NOUNS = ["Heart","Lights","Room","Dreams","Garden","Waves","Signal","City","Hours","Fever","Tides","Letters","Season","Mirror","Skin","Highway"];
+
+function rng(seed: number) {
+  return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+}
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export const ARTISTS: Artist[] = RAW.map(([name, genre, tags], i) => {
+  const r = rng(i * 97 + 13);
+  const pick = (a: string[]) => a[Math.floor(r() * a.length)]!;
+  const albums: Album[] = Array.from({ length: 2 + Math.floor(r() * 3) }, () => ({
+    title: `${pick(WORDS)} ${pick(NOUNS)}`,
+    tracks: Array.from({ length: 8 + Math.floor(r() * 6) }, () => `${pick(WORDS)} ${pick(NOUNS)}`),
+  }));
+  const allTracks = albums.flatMap((a) => a.tracks);
+  return {
+    slug: slugify(name), name, genre, tags, albums,
+    favs: allTracks.filter(() => r() < 0.15),
+    bio: `${name} is an artist widely associated with ${tags.join(", ")}. Over a career spanning several acclaimed records, ${name} has built a devoted following through distinctive songwriting, a recognisable sound and memorable live performances. Their work is often cited as an influence across the ${genre.toLowerCase()} scene.`,
+    links: [
+      { label: "Wikipedia", url: `https://en.wikipedia.org/wiki/${encodeURIComponent(name.replace(/ /g, "_"))}` },
+      { label: "Last.fm", url: `https://www.last.fm/music/${encodeURIComponent(name)}` },
+      { label: "Bandcamp", url: `https://bandcamp.com/search?q=${encodeURIComponent(name)}` },
+    ],
+    similar: [],
+  };
+});
+for (const a of ARTISTS) {
+  a.similar = ARTISTS.filter((b) => b !== a && (b.genre === a.genre || b.tags.some((t) => a.tags.includes(t)))).slice(0, 6).map((b) => b.slug);
+}
+export const artistBySlug = (slug: string) => ARTISTS.find((a) => a.slug === slug);
+export const photo = (seed: string, size = 300) => `https://picsum.photos/seed/${slugify(seed)}/${size}/${size}`;
+
+const HOUR = 3600_000;
+export const NOW = Math.floor(Date.now() / (24 * HOUR)) * 24 * HOUR + 23 * HOUR;
+
+// Deterministic listening history over the last 365 days
+export const SCROBBLES: Scrobble[] = (() => {
+  const r = rng(424242);
+  const out: Scrobble[] = [];
+  const weights = ARTISTS.map((_, i) => 1 / Math.pow(i + 1, 0.8));
+  const total = weights.reduce((s, w) => s + w, 0);
+  const hourW = [2,1,1,0,0,0,1,3,5,5,4,4,6,5,4,4,5,6,7,8,9,9,7,4];
+  const hourTotal = hourW.reduce((s, w) => s + w, 0);
+  for (let d = 0; d < 365; d++) {
+    const n = 20 + Math.floor(r() * 30);
+    for (let k = 0; k < n; k++) {
+      let x = r() * total, ai = 0;
+      while (x > weights[ai]! && ai < weights.length - 1) { x -= weights[ai]!; ai++; }
+      const a = ARTISTS[ai]!;
+      const al = a.albums[Math.floor(Math.pow(r(), 1.5) * a.albums.length)]!;
+      const track = al.tracks[Math.floor(Math.pow(r(), 2) * al.tracks.length)]!;
+      let y = r() * hourTotal, h = 0;
+      while (y > hourW[h]! && h < 23) { y -= hourW[h]!; h++; }
+      const ts = NOW - d * 24 * HOUR - (23 - h) * HOUR - Math.floor(r() * HOUR);
+      out.push({ artist: a.slug, album: al.title, track, ts });
+    }
+  }
+  return out.sort((p, q) => q.ts - p.ts);
+})();
+
+export function inRange(range: Range, list = SCROBBLES) {
+  const hours = RANGES.find((r) => r.value === range)!.hours;
+  const from = NOW - hours * HOUR;
+  return list.filter((s) => s.ts > from);
+}
+export function countBy<T>(list: T[], key: (t: T) => string) {
+  const m = new Map<string, number>();
+  for (const t of list) m.set(key(t), (m.get(key(t)) ?? 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+export function hourBuckets(list: Scrobble[]) {
+  const b = Array<number>(24).fill(0);
+  for (const s of list) b[new Date(s.ts).getUTCHours()]!++;
+  return b;
+}
+export function monthly(list: Scrobble[]) {
+  const out: { month: string; count: number }[] = [];
+  const d = new Date(NOW);
+  for (let i = 11; i >= 0; i--) {
+    const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1));
+    const key = `${m.getUTCFullYear()}-${m.getUTCMonth()}`;
+    out.push({ month: m.toLocaleString("en", { month: "short", timeZone: "UTC" }), count: list.filter((s) => { const x = new Date(s.ts); return `${x.getUTCFullYear()}-${x.getUTCMonth()}` === key; }).length });
+  }
+  return out;
+}
+export const fmtDate = (ts: number) => new Date(ts).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+export const nf = (n: number) => n.toLocaleString("en");
