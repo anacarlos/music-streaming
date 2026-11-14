@@ -81,6 +81,8 @@
 }
 
 :root {
+  --page-gradient: linear-gradient(130deg, #5046E5 0%, #FDACDD 50%, #EC4899 100%);
+  --page-surface: color-mix(in srgb, var(--background) 90%, transparent);
   --pastel-pink: oklch(0.89 0.05 350);
   --pastel-mint: oklch(0.912 0.041 163);
   --pastel-blue: oklch(0.902 0.038 250);
@@ -171,9 +173,16 @@
 
   body {
     background-color: var(--color-background);
+    background-image: var(--page-gradient);
+    background-attachment: fixed;
+    min-height: 100vh;
     color: var(--color-foreground);
     letter-spacing: 0;
   }
+}
+
+main {
+  background-color: var(--page-surface);
 }
 
 @media (prefers-reduced-motion: reduce) {
