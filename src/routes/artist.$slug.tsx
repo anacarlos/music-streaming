@@ -119,7 +119,7 @@ function ArtistPage() {
               </div>
             </Section>
 
-            <Section title="As tuas estatísticas">
+            <Section title="Resumo">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Box label="Reproduções" value={nf(d.list.length)} />
                 <Box label="Do teu total de reproduções" value={`${d.pct.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`} />
