@@ -39,14 +39,14 @@ function Dashboard() {
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-5xl px-4 pb-16">
-        <div className="flex flex-col gap-4 py-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4 py-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-widest text-muted-foreground">Overview</p>
-            <h1 className="font-display text-4xl sm:text-5xl">Your listening</h1>
+            <p className="text-xs uppercase tracking-widest text-primary">Overview</p>
+            <h1 className="font-display text-5xl sm:text-6xl">Your listening</h1>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 pb-8">
+        <div className="grid grid-cols-2 divide-x divide-border border-y border-border bg-secondary mb-10">
           <Stat label="Scrobbles" value={nf(d.total)} />
           <Stat label="Artists" value={nf(d.artists.length)} />
         </div>
@@ -60,7 +60,7 @@ function Dashboard() {
                 <Link key={slug} to="/artist/$slug" params={{ slug }} search={{ range }} className="group">
                   <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
                     <img src={a.portrait} alt={a.name} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
-                    <span className="absolute left-2 top-2 rounded-full bg-background/90 px-2 text-xs">{i + 1}</span>
+                    <span className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-card text-xs font-medium text-primary">{i + 1}</span>
                   </div>
                   <p className="mt-2 truncate font-medium">{a.name}</p>
                   <p className="text-sm text-muted-foreground">{nf(n)} scrobbles</p>
@@ -73,13 +73,13 @@ function Dashboard() {
 
         <div>
           <Section title="Top 10 songs" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r } })} />}>
-            <ol className="space-y-2">
+            <ol className="divide-y divide-border">
               {d.songs.map(([k, n], i) => {
                 const [slug, track] = k.split("|") as [string, string];
                 const a = artistBySlug(slug);
                 if (!a) return null;
                 return (
-                  <li key={k} className="flex items-center gap-3">
+                  <li key={k} className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-secondary">
                     <span className="w-5 text-right text-sm text-muted-foreground">{i + 1}</span>
                     <img src={songCover(slug, track)} alt="" loading="lazy" className="h-10 w-10 rounded object-cover" />
                     <div className="min-w-0 flex-1">
@@ -104,7 +104,7 @@ function Dashboard() {
                     <div className="mt-2 min-w-0">
                       <p className="truncate text-sm font-medium">{album}</p>
                       <p className="truncate text-xs text-muted-foreground">{artistBySlug(slug)?.name}</p>
-                      <p className="text-xs">played {nf(n)}×</p>
+                      <p className="mt-1 text-xs font-medium text-primary">played {nf(n)}×</p>
                     </div>
                   </div>
                 );
@@ -140,9 +140,9 @@ function Dashboard() {
 
 export function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-border p-4">
+    <div className="p-5 sm:p-6">
       <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
-      <p className="font-display text-3xl sm:text-4xl">{value}</p>
+      <p className="font-display text-4xl tabular-nums text-primary sm:text-5xl">{value}</p>
     </div>
   );
 }
