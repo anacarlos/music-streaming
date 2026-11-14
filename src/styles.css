@@ -202,7 +202,18 @@
   --on-gradient: oklch(0.985 0.005 340);
   --on-gradient-muted: oklch(0.9 0.03 340);
   --on-gradient-accent: oklch(0.88 0.09 350);
+  --on-gradient-ink: oklch(0.22 0.05 320);
 }
+/* Hero card: the palette itself as a solid panel, like the reference layout. */
+.hero-panel {
+  background-image: var(--page-gradient);
+  border: 1px solid var(--glass-border);
+  border-radius: calc(var(--radius) + 8px);
+  box-shadow: 0 24px 60px -28px oklch(0 0 0 / 0.6);
+}
+.hero-btn { background-color: var(--on-gradient); color: var(--on-gradient-ink); }
+.hero-btn-ghost { border: 1px solid oklch(1 0 0 / 0.45); color: var(--on-gradient); }
+.hero-btn-ghost:hover { background-color: oklch(1 0 0 / 0.14); }
 :root { --glass: color-mix(in oklch, var(--card) 88%, transparent); --glass-border: oklch(1 0 0 / 0.55); }
 .dark { --glass: color-mix(in oklch, var(--card) 80%, transparent); --glass-border: oklch(1 0 0 / 0.1); }
 html { background-color: oklch(0.2 0.05 320); }
