@@ -13,4 +13,4 @@
 # Reference redesign
 - [x] Match charcoal surfaces, restrained lighting, pink accents, and bold headings across music pages.
 - [x] Retain appearance controls with the reference's dark appearance as the new default.
-- [ ] Verify dashboard filtering, artist navigation, and phone layout.
+- [x] Verify dashboard filtering, artist navigation, and phone layout.
