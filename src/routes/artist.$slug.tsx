@@ -53,12 +53,12 @@ function ArtistPage() {
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-5xl px-4 pb-16">
-        <div className="grid gap-6 sm:grid-cols-[1fr_280px]">
-          <div className="min-w-0">
-            <div className="listening-intro on-gradient flex flex-col gap-6 py-12 sm:py-16 sm:flex-row sm:items-end">
-              <div className="flex-1">
+        <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <div className="listening-intro on-gradient flex flex-col gap-6 py-12 sm:py-16 lg:flex-row lg:items-end">
+              <div className="min-w-0 flex-1">
                 <p className="text-xs uppercase tracking-widest text-muted-foreground">{genreLabel(a.genre)}</p>
-                <h1 className="mt-3 inline-block border-b-4 border-primary pb-1 font-display text-4xl font-bold sm:text-6xl">{a.name}</h1>
+                <h1 className="mt-3 inline-block max-w-full border-b-4 border-primary pb-1 font-display text-4xl font-bold lg:text-6xl">{a.name}</h1>
                 <div className="mt-4 flex flex-wrap gap-2">{a.tags.map((t) => <span key={t} className="rounded-full border border-foreground/25 bg-foreground/15 px-3 py-1 text-xs text-foreground backdrop-blur">{tagLabel(t)}</span>)}</div>
               </div>
               <img src={a.portrait} alt={a.name} className="h-40 w-40 shrink-0 rounded-lg border border-border object-cover sm:h-48 sm:w-48" />
@@ -70,7 +70,7 @@ function ArtistPage() {
             </Section>
 
             <Section title="Resumo">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
                 <Box label="Reproduções" value={nf(d.list.length)} />
                 <Box label="Do teu total de reproduções" value={`${d.pct.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`} />
                 <Box label="Favoritas" value={nf(d.favs)} />
@@ -133,13 +133,13 @@ function ArtistPage() {
             </Section>
 
             <Section title="Relógio" aside={<span className="text-xs text-muted-foreground">24 intervalos horários · UTC</span>}>
-              <div className="grid items-center gap-8 sm:grid-cols-[260px_1fr]">
+              <div className="grid items-center gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
                 <HourClock buckets={d.hours} /><HourBars buckets={d.hours} />
               </div>
             </Section>
 
             <Section title="Rádio do artista">
-              <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
+              <div className="grid grid-cols-3 gap-4 xl:grid-cols-6">
                 {a.similar.map((s) => { const b = artistBySlug(s); if (!b) return null; return (
                   <Link key={s} to="/artist/$slug" params={{ slug: s }} search={{ range }} className="group text-center">
                     <img src={b.portrait} alt={b.name} loading="lazy" className="aspect-square w-full rounded-full object-cover transition-transform group-hover:scale-105" />
