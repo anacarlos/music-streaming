@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { AudioLines, Clock, Disc3, ListMusic, Sparkles, Tags, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { RANGES, type Range } from "@/lib/music";
 
 export function Section({ title, children, aside, id }: { title: string; children: ReactNode; aside?: ReactNode; id?: string }) {
