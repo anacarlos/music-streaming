@@ -75,9 +75,9 @@ function ArtistPage() {
               </div>
               <ol className="space-y-1">
                 {d.songs.map(([t, n], i) => (
-                  <li key={t} className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-md px-3 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+                  <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-md px-3 py-3 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto]">
+                    <span className="text-sm">{i + 1}</span>
                     <span className="flex min-w-0 items-center gap-3">
-                      <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
                       <img src={songCover(slug, t)} alt={`Capa do álbum de ${t}`} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
                       <span className="min-w-0 flex-1 truncate">{t}{a.favs.includes(t) && <span className="ml-1 text-primary">♥</span>}</span>
                     </span>
