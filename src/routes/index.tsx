@@ -39,10 +39,10 @@ function Dashboard() {
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-5xl px-4 pb-16">
-        <div className="flex flex-col gap-4 py-10 sm:flex-row sm:items-end sm:justify-between">
+        <div className="listening-intro flex flex-col gap-4 py-12 sm:py-16 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs uppercase tracking-widest text-primary">Overview</p>
-            <h1 className="font-display text-5xl sm:text-6xl">Your listening</h1>
+            <h1 className="mt-3 font-display text-4xl font-bold sm:text-6xl">Your listening</h1>
           </div>
         </div>
 
@@ -144,9 +144,9 @@ function Dashboard() {
 
 export function Stat({ label, value, tone = "pink" }: { label: string; value: string; tone?: "pink" | "mint" }) {
   return (
-    <div className={`rounded-lg p-5 sm:p-7 ${tone === "pink" ? "bg-pastel-pink" : "bg-pastel-mint"}`}>
+    <div className={`listening-stat rounded-lg border border-border p-5 sm:p-7 ${tone === "pink" ? "bg-pastel-pink" : "bg-pastel-mint"}`}>
       <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
-      <p className="font-display text-4xl tabular-nums text-foreground sm:text-5xl">{value}</p>
+      <p className="mt-3 font-display text-4xl font-semibold tabular-nums text-foreground sm:text-5xl">{value}</p>
     </div>
   );
 }
