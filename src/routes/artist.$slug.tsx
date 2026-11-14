@@ -58,7 +58,7 @@ function ArtistPage() {
           </div>
         </div>
 
-        <Section title="Biography">
+        <Section title="Overview">
           <p className="max-w-prose leading-relaxed text-muted-foreground">{a.bio}</p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">{a.links.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-primary">{l.label} ↗</a>)}</div>
         </Section>
