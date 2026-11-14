@@ -79,7 +79,7 @@ function ArtistPage() {
                     <span className="flex min-w-0 items-center gap-3">
                       <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
                       <img src={songCover(slug, t)} alt={`Capa do álbum de ${t}`} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
-                      <span className="min-w-0 truncate">{t}{a.favs.includes(t) && <span className="ml-1 text-primary">♥</span>}</span>
+                      <span className="min-w-0 flex-1 truncate">{t}{a.favs.includes(t) && <span className="ml-1 text-primary">♥</span>}</span>
                     </span>
                     <span className="hidden min-w-0 truncate text-sm text-muted-foreground sm:block">{a.albums.find((al) => al.tracks.includes(t))?.title ?? "—"}</span>
                     <span className="text-right text-sm tabular-nums">{nf(n)}</span>
@@ -98,7 +98,7 @@ function ArtistPage() {
                   <div key={al.title} className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-md px-3 py-3">
                     <span className="flex min-w-0 items-center gap-3">
                       <img src={al.cover} alt={al.title} loading="lazy" className="h-12 w-12 shrink-0 rounded object-cover" />
-                      <span className="min-w-0 truncate font-medium">{al.title}</span>
+                      <span className="min-w-0 flex-1 truncate font-medium">{al.title}</span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1">
                       <span className="text-sm tabular-nums">{al.heard}/{al.tracks.length}</span>
