@@ -67,10 +67,10 @@ export const ARTISTS: Artist[] = RAW.map(([name, genre, tags], i) => {
   };
 });
 for (const a of ARTISTS) {
-  // Similar = same music genre first; fill any gap (to always show at least 5) with the closest remaining artists.
-  const sameGenre = ARTISTS.filter((b) => b !== a && b.genre === a.genre);
-  const fill = ARTISTS.filter((b) => b !== a && b.genre !== a.genre);
-  a.similar = [...sameGenre, ...fill].slice(0, 6).map((b) => b.slug);
+  const matches = ARTISTS.filter((b) => b !== a && (b.genre === a.genre || b.tags.some((t) => a.tags.includes(t))));
+  // Always show at least 5: fill any gap with the closest remaining artists in catalog order.
+  const fill = ARTISTS.filter((b) => b !== a && !matches.includes(b));
+  a.similar = [...matches, ...fill].slice(0, Math.max(6, 5)).map((b) => b.slug);
 }
 export const artistBySlug = (slug: string) => ARTISTS.find((a) => a.slug === slug);
 export const albumCover = (slug: string, album: string) => artistBySlug(slug)?.albums.find((a) => a.title === album)?.cover;
