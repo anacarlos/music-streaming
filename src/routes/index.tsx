@@ -27,7 +27,7 @@ function Dashboard() {
     const list = inRange(range);
     const artists = countBy(list, (s) => s.artist);
     return {
-      total: list.length, artists,
+      artists,
       songs: dashboardSongs(list),
       albums: countBy(list, (s) => `${s.artist}|${s.album}`).slice(0, 8),
       hours: hourBuckets(list),
@@ -47,10 +47,6 @@ function Dashboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <Stat tone="pink" label="Reproduções" value={nf(d.total)} />
-          <Stat tone="mint" label="Artistas" value={nf(d.artists.length)} />
-        </div>
 
         <Section title="Top 20 Artistas">
           <ol className="space-y-2">
@@ -143,12 +139,4 @@ function Dashboard() {
   );
 }
 
-export function Stat({ label, value, tone = "pink" }: { label: string; value: string; tone?: "pink" | "mint" }) {
-  return (
-    <div className={`listening-stat glass-panel border-t-4 p-5 sm:p-7 ${tone === "pink" ? "border-t-primary" : "border-t-chart-2"}`}>
-      <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
-      <p className="mt-3 font-display text-4xl font-semibold tabular-nums text-foreground sm:text-5xl">{value}</p>
-    </div>
-  );
-}
 function Empty() { return <p className="text-sm text-muted-foreground">Nenhuma reprodução neste período.</p>; }
