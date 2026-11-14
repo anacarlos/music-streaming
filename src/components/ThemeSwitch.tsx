@@ -1,0 +1,40 @@
+import { useEffect, useState } from "react";
+import { Moon, Sun, Monitor } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { parseTheme, resolveTheme, type ThemePreference } from "@/lib/theme";
+
+export function ThemeSwitch() {
+  const [preference, setPreference] = useState<ThemePreference>("system");
+  const [systemDark, setSystemDark] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    try { setPreference(parseTheme(localStorage.getItem("scrobble-theme"))); } catch { /* Storage may be disabled. */ }
+    setSystemDark(media.matches);
+    const update = () => setSystemDark(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const theme = resolveTheme(preference, systemDark);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.style.colorScheme = theme;
+  }, [preference, systemDark]);
+
+  const choose = (next: ThemePreference) => {
+    setPreference(next);
+    try { localStorage.setItem("scrobble-theme", next); } catch { /* The switch still works without storage. */ }
+  };
+  const dark = resolveTheme(preference, systemDark) === "dark";
+  return (
+    <div className="flex items-center gap-1">
+      <Button variant="ghost" size="icon" onClick={() => choose(dark ? "light" : "dark")} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Switch to light mode" : "Switch to dark mode"}>
+        {dark ? <Sun /> : <Moon />}
+      </Button>
+      <Button variant="ghost" size="icon" onClick={() => choose("system")} aria-label="Use device theme" aria-pressed={preference === "system"} title="Use device theme" className={preference === "system" ? "bg-secondary text-secondary-foreground" : "text-muted-foreground"}>
+        <Monitor />
+      </Button>
+    </div>
+  );
+}
