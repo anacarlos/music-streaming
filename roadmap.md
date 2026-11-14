@@ -6,6 +6,6 @@
 - [x] Verify images, filtering, and phone layout.
 
 # Friendly redesign
-- [ ] Apply mixed pastel colors and roomier ranked lists.
-- [ ] Add automatic dark mode and a manual switch.
-- [ ] Verify theme behavior, filtering, and responsive pages.
+- [x] Apply mixed pastel colors and roomier ranked lists.
+- [x] Add automatic dark mode and a manual switch.
+- [x] Verify theme behavior, filtering, and responsive pages.

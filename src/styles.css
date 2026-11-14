@@ -188,7 +188,7 @@
 .music-section ol > li:nth-child(4n + 2) { --row-tint: var(--pastel-mint); }
 .music-section ol > li:nth-child(4n + 3) { --row-tint: var(--pastel-pink); }
 .music-section ol > li:nth-child(4n + 4) { --row-tint: var(--pastel-yellow); }
-.music-section ol > li { background: color-mix(in oklch, var(--row-tint) 23%, var(--background)); }
+.music-section ol > li { color: var(--foreground); background: color-mix(in oklch, var(--row-tint) 23%, var(--background)); }
 .music-section ol > li > span:first-child,
 .music-section ol > li > a > span:first-child {
   display: flex; align-items: center; justify-content: center;
