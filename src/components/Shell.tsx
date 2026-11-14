@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { AudioLines, ChevronDown } from "lucide-react";
+import { AudioLines } from "lucide-react";
 import type { ReactNode } from "react";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -32,7 +32,6 @@ export function RangeFilter({ value, onChange }: { value: Range; onChange: (r: R
     <Select value={value} onValueChange={(v) => onChange(v as Range)}>
       <SelectTrigger aria-label="Time range" className="w-40 gap-2 border-border bg-card text-sm">
         <SelectValue placeholder="Time range" />
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
       </SelectTrigger>
       <SelectContent>
         {RANGES.map((r) => (
