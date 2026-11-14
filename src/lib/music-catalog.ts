@@ -71,23 +71,29 @@ import media70 from "@/assets/music/tame-impala-837961612.jpg.asset.json";
 import media71 from "@/assets/music/tame-impala-910510411.jpg.asset.json";
 import media72 from "@/assets/music/tame-impala-825550621.jpg.asset.json";
 import media73 from "@/assets/music/rosal-a-portrait.jpg.asset.json";
-import media74 from "@/assets/music/joni-mitchell-portrait.jpg.asset.json";
-import media75 from "@/assets/music/joni-mitchell-91502.jpg.asset.json";
-import media76 from "@/assets/music/joni-mitchell-254297.jpg.asset.json";
-import media77 from "@/assets/music/joni-mitchell-86814.jpg.asset.json";
-import media78 from "@/assets/music/beach-house-portrait.jpg.asset.json";
-import media79 from "@/assets/music/beach-house-11093204.jpg.asset.json";
-import media80 from "@/assets/music/beach-house-6762694.jpg.asset.json";
-import media81 from "@/assets/music/beach-house-63205362.jpg.asset.json";
-import media82 from "@/assets/music/massive-attack-portrait.jpg.asset.json";
-import media83 from "@/assets/music/massive-attack-301773.jpg.asset.json";
-import media84 from "@/assets/music/massive-attack-303595.jpg.asset.json";
-import media85 from "@/assets/music/massive-attack-487383.jpg.asset.json";
-import media86 from "@/assets/music/solange-portrait.jpg.asset.json";
-import media87 from "@/assets/music/big-thief-portrait.jpg.asset.json";
-import media88 from "@/assets/music/big-thief-289107242.jpg.asset.json";
-import media89 from "@/assets/music/big-thief-446135515.jpg.asset.json";
-import media90 from "@/assets/music/big-thief-479102075.jpg.asset.json";
+import media74 from "@/assets/music/rosal-a-851013072.jpg.asset.json";
+import media75 from "@/assets/music/rosal-a-302867697.jpg.asset.json";
+import media76 from "@/assets/music/rosal-a-340053337.jpg.asset.json";
+import media77 from "@/assets/music/joni-mitchell-portrait.jpg.asset.json";
+import media78 from "@/assets/music/joni-mitchell-91502.jpg.asset.json";
+import media79 from "@/assets/music/joni-mitchell-254297.jpg.asset.json";
+import media80 from "@/assets/music/joni-mitchell-86814.jpg.asset.json";
+import media81 from "@/assets/music/beach-house-portrait.jpg.asset.json";
+import media82 from "@/assets/music/beach-house-11093204.jpg.asset.json";
+import media83 from "@/assets/music/beach-house-6762694.jpg.asset.json";
+import media84 from "@/assets/music/beach-house-63205362.jpg.asset.json";
+import media85 from "@/assets/music/massive-attack-portrait.jpg.asset.json";
+import media86 from "@/assets/music/massive-attack-301773.jpg.asset.json";
+import media87 from "@/assets/music/massive-attack-303595.jpg.asset.json";
+import media88 from "@/assets/music/massive-attack-487383.jpg.asset.json";
+import media89 from "@/assets/music/solange-portrait.jpg.asset.json";
+import media90 from "@/assets/music/solange-14168162.jpg.asset.json";
+import media91 from "@/assets/music/solange-363143477.jpg.asset.json";
+import media92 from "@/assets/music/solange-88985912.jpg.asset.json";
+import media93 from "@/assets/music/big-thief-portrait.jpg.asset.json";
+import media94 from "@/assets/music/big-thief-289107242.jpg.asset.json";
+import media95 from "@/assets/music/big-thief-446135515.jpg.asset.json";
+import media96 from "@/assets/music/big-thief-479102075.jpg.asset.json";
 
 export const MUSIC_CATALOG: Record<string, { portrait: string; albums: { title: string; tracks: string[]; cover: string }[] }> = {
 "phoebe-bridgers": { portrait: media1.url, albums: [{ title: "Stranger in the Alps", tracks: ["Smoke Signals", "Motion Sickness", "Funeral", "Demi Moore", "Scott Street", "Killer", "Georgia", "Chelsea", "Would You Rather", "You Missed My Heart", "Smoke Signals (Reprise)"], cover: media2.url },
@@ -144,18 +150,22 @@ export const MUSIC_CATALOG: Record<string, { portrait: string; albums: { title: 
 "tame-impala": { portrait: media69.url, albums: [{ title: "Deadbeat", tracks: ["My Old Ways", "No Reply", "Dracula", "Loser", "Oblivion", "Not My World", "Piece Of Heaven", "Obsolete", "Ethereal Connection", "See You On Monday (You're Lost)", "Afterthought", "End Of Summer"], cover: media70.url },
 { title: "Dracula (with JENNIE)", tracks: ["Dracula (with JENNIE)", "Dracula"], cover: media71.url },
 { title: "Dracula", tracks: ["Dracula"], cover: media72.url }] },
-"rosal-a": { portrait: media73.url, albums: [] },
-"joni-mitchell": { portrait: media74.url, albums: [{ title: "Both Sides Now", tracks: ["You're My Thrill", "At Last", "Comes Love", "You've Changed", "Answer Me, My Love", "A Case of You", "Don't Go to Strangers", "Sometimes I'm Happy", "Don't Worry 'Bout Me", "Stormy Weather", "I Wish I Were in Love Again", "Both Sides Now"], cover: media75.url },
-{ title: "Blue", tracks: ["All I Want", "My Old Man", "Little Green", "Carey", "Blue", "California", "This Flight Tonight", "River", "A Case of You", "The Last Time I Saw Richard"], cover: media76.url },
-{ title: "Ladies of the Canyon", tracks: ["Morning Morgantown", "For Free", "Conversation", "Ladies of the Canyon", "Willy", "The Arrangement", "Rainy Night House", "The Priest", "Blue Boy", "Big Yellow Taxi", "Woodstock", "The Circle Game"], cover: media77.url }] },
-"beach-house": { portrait: media78.url, albums: [{ title: "Depression Cherry", tracks: ["Levitation", "Sparks", "Space Song", "Beyond Love", "10:37", "PPP", "Wildflower", "Bluebird", "Days of Candy"], cover: media79.url },
-{ title: "Teen Dream", tracks: ["Zebra", "Silver Soul", "Norway", "Walk in the Park", "Used to Be", "Lover of Mine", "Better Times", "10 Mile Stereo", "Real Love", "Take Care"], cover: media80.url },
-{ title: "7", tracks: ["Dark Spring", "Pay No Mind", "Lemon Glow", "L'Inconnue", "Drunk in L.A.", "Dive", "Black Car", "Lose Your Smile", "Woo", "Girl of the Year", "Last Ride"], cover: media81.url }] },
-"massive-attack": { portrait: media82.url, albums: [{ title: "Mezzanine", tracks: ["Angel", "Risingson", "Teardrop", "Inertia Creeps", "Exchange", "Dissolved Girl", "Man Next Door", "Black Milk", "Mezzanine", "Group Four", "(Exchange)"], cover: media83.url },
-{ title: "Singles Collection", tracks: ["Daydreaming", "Daydreaming (Luv It Mix)", "Daydreaming (Brixton Bass Mix)", "Daydreaming (Luv It Dub)", "Any Love (2)", "Unfinished Sympathy", "Unfinished Sympathy (Nellee Hooper 7'' Mix)", "Unfinished Sympathy (Nellee Hooper 12'' Mix)", "Unfinished Sympathy (Paul Oakenfold Mix)", "Unfinished Sympathy (Instrumental)", "Safe From Harm", "Safe From Harm (Single Version)", "Safe From Harm (12'' Version)", "Safe From Harm (Perfecto Mix)", "Safe From Harm (Just A Groove Dub)", "Safe From Harm (Just A Dub)", "Hymn Of The Big Wheel", "Hymn Of The Big Wheel (Nellee Hooper Mix)", "Home Of The Whale", "Be Thankful For What You've Got (Perfecto Mix)", "Any Love (Larry Heard Mix)", "Sly", "Sly (7'' Edit)", "Sly (7 Stones Mix)", "Sly (Underdog Double Bass & Accapella)"], cover: media84.url },
-{ title: "Heligoland", tracks: ["Pray For Rain", "Babel", "Splitting The Atom", "Girl I Love You", "Psyche", "Flat Of The Blade", "Paradise Circus", "Rush Minute", "Saturday Come Slow", "Atlas Air", "Paradise Circus (Gui Boratto Remix)", "Fatalism (Ryuchi Sakamoto & Yukihiro Takahashi Remix)", "Girl I Love You (She Is Danger Remix)", "Paradise Circus (Breakage's Tight Rope Remix)"], cover: media85.url }] },
-"solange": { portrait: media86.url, albums: [] },
-"big-thief": { portrait: media87.url, albums: [{ title: "Dragon New Warm Mountain I Believe In You", tracks: ["Change", "Time Escaping", "Spud Infinity", "Certainty", "Dragon New Warm Mountain I Believe in You", "Sparrow", "Little Things", "Heavy Bend", "Flower of Blood", "Blurred View", "Red Moon", "Dried Roses", "No Reason", "Wake Me up to Drive", "Promise Is a Pendulum", "12,000 Lines", "Simulation Swarm", "Love Love Love", "The Only Place", "Blue Lightning"], cover: media88.url },
-{ title: "Masterpiece", tracks: ["Little Arrow", "Masterpiece", "Vegas", "Real Love", "Interstate", "Lorraine", "Paul", "Humans", "Velvet Ring", "Animals", "Randy", "Parallels"], cover: media89.url },
-{ title: "Vampire Empire / Born For Loving You", tracks: ["Vampire Empire", "Born For Loving You"], cover: media90.url }] }
+"rosal-a": { portrait: media73.url, albums: [{ title: "LUX", tracks: ["Sexo, Violencia y Llantas", "Reliquia", "Divinize", "Porcelana", "Mio Cristo Piange Diamanti", "Berghain", "La Perla", "Mundo Nuevo", "De Madrug\u00e1", "Dios Es Un Stalker", "La Yugular", "Sauvignon Blanc", "La Rumba Del Perd\u00f3n", "Mem\u00f3ria", "Magnolias"], cover: media74.url },
+{ title: "MOTOMAMI", tracks: ["SAOKO", "CANDY", "LA FAMA", "BULER\u00cdAS", "CHICKEN TERIYAKI", "HENTAI", "BIZCOCHITO", "G3 N15", "MOTOMAMI", "DIABLO", "DELIRIO DE GRANDEZA", "CUUUUuuuuuute", "COMO UN G", "Abcdefg", "LA COMBI VERSACE", "SAKURA"], cover: media75.url },
+{ title: "DESPECH\u00c1", tracks: ["DESPECH\u00c1"], cover: media76.url }] },
+"joni-mitchell": { portrait: media77.url, albums: [{ title: "Both Sides Now", tracks: ["You're My Thrill", "At Last", "Comes Love", "You've Changed", "Answer Me, My Love", "A Case of You", "Don't Go to Strangers", "Sometimes I'm Happy", "Don't Worry 'Bout Me", "Stormy Weather", "I Wish I Were in Love Again", "Both Sides Now"], cover: media78.url },
+{ title: "Blue", tracks: ["All I Want", "My Old Man", "Little Green", "Carey", "Blue", "California", "This Flight Tonight", "River", "A Case of You", "The Last Time I Saw Richard"], cover: media79.url },
+{ title: "Ladies of the Canyon", tracks: ["Morning Morgantown", "For Free", "Conversation", "Ladies of the Canyon", "Willy", "The Arrangement", "Rainy Night House", "The Priest", "Blue Boy", "Big Yellow Taxi", "Woodstock", "The Circle Game"], cover: media80.url }] },
+"beach-house": { portrait: media81.url, albums: [{ title: "Depression Cherry", tracks: ["Levitation", "Sparks", "Space Song", "Beyond Love", "10:37", "PPP", "Wildflower", "Bluebird", "Days of Candy"], cover: media82.url },
+{ title: "Teen Dream", tracks: ["Zebra", "Silver Soul", "Norway", "Walk in the Park", "Used to Be", "Lover of Mine", "Better Times", "10 Mile Stereo", "Real Love", "Take Care"], cover: media83.url },
+{ title: "7", tracks: ["Dark Spring", "Pay No Mind", "Lemon Glow", "L'Inconnue", "Drunk in L.A.", "Dive", "Black Car", "Lose Your Smile", "Woo", "Girl of the Year", "Last Ride"], cover: media84.url }] },
+"massive-attack": { portrait: media85.url, albums: [{ title: "Mezzanine", tracks: ["Angel", "Risingson", "Teardrop", "Inertia Creeps", "Exchange", "Dissolved Girl", "Man Next Door", "Black Milk", "Mezzanine", "Group Four", "(Exchange)"], cover: media86.url },
+{ title: "Singles Collection", tracks: ["Daydreaming", "Daydreaming (Luv It Mix)", "Daydreaming (Brixton Bass Mix)", "Daydreaming (Luv It Dub)", "Any Love (2)", "Unfinished Sympathy", "Unfinished Sympathy (Nellee Hooper 7'' Mix)", "Unfinished Sympathy (Nellee Hooper 12'' Mix)", "Unfinished Sympathy (Paul Oakenfold Mix)", "Unfinished Sympathy (Instrumental)", "Safe From Harm", "Safe From Harm (Single Version)", "Safe From Harm (12'' Version)", "Safe From Harm (Perfecto Mix)", "Safe From Harm (Just A Groove Dub)", "Safe From Harm (Just A Dub)", "Hymn Of The Big Wheel", "Hymn Of The Big Wheel (Nellee Hooper Mix)", "Home Of The Whale", "Be Thankful For What You've Got (Perfecto Mix)", "Any Love (Larry Heard Mix)", "Sly", "Sly (7'' Edit)", "Sly (7 Stones Mix)", "Sly (Underdog Double Bass & Accapella)"], cover: media87.url },
+{ title: "Heligoland", tracks: ["Pray For Rain", "Babel", "Splitting The Atom", "Girl I Love You", "Psyche", "Flat Of The Blade", "Paradise Circus", "Rush Minute", "Saturday Come Slow", "Atlas Air", "Paradise Circus (Gui Boratto Remix)", "Fatalism (Ryuchi Sakamoto & Yukihiro Takahashi Remix)", "Girl I Love You (She Is Danger Remix)", "Paradise Circus (Breakage's Tight Rope Remix)"], cover: media88.url }] },
+"solange": { portrait: media89.url, albums: [{ title: "A Seat at the Table", tracks: ["Rise", "Weary", "Interlude: The Glory is in You", "Cranes in the Sky", "Interlude: Dad Was Mad", "Mad (feat. Lil Wayne)", "Don't You Wait", "Interlude: Tina Taught Me", "Don't Touch My Hair (feat. Sampha)", "Interlude: This Moment", "Where Do We Go", "Interlude: For Us By Us", "F.U.B.U. (feat. The-Dream & BJ The Chicago Kid)", "Borderline (An Ode to Self Care) (feat. Q-Tip)", "Interlude: I Got So Much Magic, You Can Have It (feat. Kelly Rowland & Nia Andrews)", "Junie", "Interlude: No Limits", "Don't Wish Me Well", "Interlude: Pedestals", "Scales (feat. Kelela)", "Closing: The Chosen Ones"], cover: media90.url },
+{ title: "Losing You", tracks: ["Losing You", "Sleep In The Park", "Sleep In The Park (Feat. D' Angelo Lacy) (Twin Shadow Remodel)"], cover: media91.url },
+{ title: "When I Get Home", tracks: ["Things I Imagined", "S McGregor (interlude)", "Down With the Clique", "Way to the Show", "Can I Hold the Mic (interlude)", "Stay Flo", "Dreams", "Nothing Without Intention (interlude)", "Almeda", "Time (is)", "My Skin My Logo", "We Deal With the Freak'n (intermission)", "Jerrod", "Binz", "Beltway", "Exit Scott (interlude)", "Sound of Rain", "Not Screwed! (interlude)", "I'm a Witness"], cover: media92.url }] },
+"big-thief": { portrait: media93.url, albums: [{ title: "Dragon New Warm Mountain I Believe In You", tracks: ["Change", "Time Escaping", "Spud Infinity", "Certainty", "Dragon New Warm Mountain I Believe in You", "Sparrow", "Little Things", "Heavy Bend", "Flower of Blood", "Blurred View", "Red Moon", "Dried Roses", "No Reason", "Wake Me up to Drive", "Promise Is a Pendulum", "12,000 Lines", "Simulation Swarm", "Love Love Love", "The Only Place", "Blue Lightning"], cover: media94.url },
+{ title: "Masterpiece", tracks: ["Little Arrow", "Masterpiece", "Vegas", "Real Love", "Interstate", "Lorraine", "Paul", "Humans", "Velvet Ring", "Animals", "Randy", "Parallels"], cover: media95.url },
+{ title: "Vampire Empire / Born For Loving You", tracks: ["Vampire Empire", "Born For Loving You"], cover: media96.url }] }
 };
