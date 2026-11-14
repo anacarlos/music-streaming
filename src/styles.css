@@ -172,16 +172,10 @@
 
   body {
     background-color: var(--color-background);
-    background-image: var(--page-gradient);
-    background-attachment: fixed;
     min-height: 100vh;
     color: var(--color-foreground);
     letter-spacing: 0;
   }
-}
-
-main {
-  background-color: var(--page-surface);
 }
 
 @media (prefers-reduced-motion: reduce) {
