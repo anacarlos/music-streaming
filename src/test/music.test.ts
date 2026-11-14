@@ -13,6 +13,12 @@ describe("Music catalog", () => {
       }
     }
   });
+  it("shows at least 5 similar artists for every artist", () => {
+    for (const artist of ARTISTS) {
+      expect(artist.similar.length).toBeGreaterThanOrEqual(5);
+      expect(artist.similar).not.toContain(artist.slug);
+    }
+  });
   it("replaces excess Phoebe Bridgers and Radiohead songs with other artists", () => {
     const list: Scrobble[] = [];
     for (const [artist, base] of [["phoebe-bridgers", 100], ["radiohead", 90], ["mitski", 50], ["sza", 40]] as const) {
