@@ -14,3 +14,8 @@
 - [x] Match charcoal surfaces, restrained lighting, pink accents, and bold headings across music pages.
 - [x] Retain appearance controls with the reference's dark appearance as the new default.
 - [x] Verify dashboard filtering, artist navigation, and phone layout.
+
+# Portuguese translation
+- [x] Translate dashboard, artist pages, controls, charts, descriptions and error messages.
+- [x] Localize dates, numbers, page metadata and document language.
+- [x] Verify filtering, navigation and phone layout in Portuguese.
