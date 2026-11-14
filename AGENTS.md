@@ -34,3 +34,5 @@ use the editor.
 - Song thumbnails reuse their album artwork so songs retain a consistent visual identity across lists.
 - Keep dashboard song variety separate from play totals so curated sample rankings do not distort listening statistics.
 - Resolve appearance from a device preference plus a locally saved override; browser storage and media queries run only after hydration to keep SSR safe.
+
+- Translate genre and tag presentation through music-labels while retaining canonical catalog values so language changes do not alter recommendation matching.

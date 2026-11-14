@@ -29,10 +29,10 @@ export function ThemeSwitch() {
   const dark = resolveTheme(preference, systemDark) === "dark";
   return (
     <div className="flex items-center gap-1">
-      <Button variant="ghost" size="icon" className="text-foreground" onClick={() => choose(dark ? "light" : "dark")} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Switch to light mode" : "Switch to dark mode"}>
+      <Button variant="ghost" size="icon" className="text-foreground" onClick={() => choose(dark ? "light" : "dark")} aria-label={dark ? "Mudar para o modo claro" : "Mudar para o modo escuro"} title={dark ? "Mudar para o modo claro" : "Mudar para o modo escuro"}>
         {dark ? <Sun /> : <Moon />}
       </Button>
-      <Button variant="ghost" size="icon" onClick={() => choose("system")} aria-label="Use device theme" aria-pressed={preference === "system"} title="Use device theme" className={preference === "system" ? "bg-secondary text-secondary-foreground" : "text-muted-foreground"}>
+      <Button variant="ghost" size="icon" onClick={() => choose("system")} aria-label="Usar o tema do dispositivo" aria-pressed={preference === "system"} title="Usar o tema do dispositivo" className={preference === "system" ? "bg-secondary text-secondary-foreground" : "text-muted-foreground"}>
         <Monitor />
       </Button>
     </div>

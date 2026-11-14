@@ -1,11 +1,12 @@
 import { MUSIC_CATALOG } from "@/lib/music-catalog";
+import { genreLabel, tagLabel } from "@/lib/music-labels";
 
 export type Range = "24h" | "7d" | "14d" | "30d";
 export const RANGES: { value: Range; label: string; hours: number }[] = [
-  { value: "24h", label: "24 hours", hours: 24 },
-  { value: "7d", label: "7 days", hours: 24 * 7 },
-  { value: "14d", label: "14 days", hours: 24 * 14 },
-  { value: "30d", label: "30 days", hours: 24 * 30 },
+  { value: "24h", label: "24 horas", hours: 24 },
+  { value: "7d", label: "7 dias", hours: 24 * 7 },
+  { value: "14d", label: "14 dias", hours: 24 * 14 },
+  { value: "30d", label: "30 dias", hours: 24 * 30 },
 ];
 export const isRange = (v: unknown): v is Range => RANGES.some((r) => r.value === v);
 
@@ -57,7 +58,7 @@ export const ARTISTS: Artist[] = RAW.map(([name, genre, tags], i) => {
   return {
     slug, name, portrait: catalog.portrait, genre, tags, albums,
     favs: allTracks.filter(() => r() < 0.15),
-    bio: `${name} is an artist widely associated with ${tags.join(", ")}. Over a career spanning several acclaimed records, ${name} has built a devoted following through distinctive songwriting, a recognisable sound and memorable live performances. Their work is often cited as an influence across the ${genre.toLowerCase()} scene.`,
+    bio: `${name} é um nome frequentemente associado a ${tags.map(tagLabel).join(", ")}. Ao longo de uma carreira marcada por vários discos aclamados, ${name} conquistou um público fiel através de composições distintas, de um som reconhecível e de atuações memoráveis ao vivo. O seu trabalho é frequentemente citado como uma influência na música de ${genreLabel(genre).toLowerCase()}.`,
     links: [
       { label: "Wikipedia", url: `https://en.wikipedia.org/wiki/${encodeURIComponent(name.replace(/ /g, "_"))}` },
       { label: "Last.fm", url: `https://www.last.fm/music/${encodeURIComponent(name)}` },
@@ -154,9 +155,9 @@ export function monthly(list: Scrobble[]) {
   for (let i = 11; i >= 0; i--) {
     const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1));
     const key = `${m.getUTCFullYear()}-${m.getUTCMonth()}`;
-    out.push({ month: m.toLocaleString("en", { month: "short", timeZone: "UTC" }), count: list.filter((s) => { const x = new Date(s.ts); return `${x.getUTCFullYear()}-${x.getUTCMonth()}` === key; }).length });
+    out.push({ month: m.toLocaleString("pt-PT", { month: "short", timeZone: "UTC" }), count: list.filter((s) => { const x = new Date(s.ts); return `${x.getUTCFullYear()}-${x.getUTCMonth()}` === key; }).length });
   }
   return out;
 }
-export const fmtDate = (ts: number) => new Date(ts).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
-export const nf = (n: number) => n.toLocaleString("en");
+export const fmtDate = (ts: number) => new Date(ts).toLocaleString("pt-PT", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+export const nf = (n: number) => n.toLocaleString("pt-PT");
