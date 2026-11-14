@@ -18,4 +18,4 @@
 # Portuguese translation
 - [x] Translate dashboard, artist pages, controls, charts, descriptions and error messages.
 - [x] Localize dates, numbers, page metadata and document language.
-- [ ] Verify filtering, navigation and phone layout in Portuguese.
+- [x] Verify filtering, navigation and phone layout in Portuguese.
