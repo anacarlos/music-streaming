@@ -1,14 +1,15 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { AudioLines } from "lucide-react";
 import type { ReactNode } from "react";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Button } from "@/components/ui/button";
 import { RANGES, type Range } from "@/lib/music";
 
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="py-10 border-t border-border">
-      <div className="mb-4 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-        <h2 className="flex items-center gap-3 font-display text-3xl"><span aria-hidden="true" className="h-5 w-1 shrink-0 rounded-full bg-coral" />{title}</h2>{aside}
+    <section className="music-section py-10 sm:py-12 border-t border-border">
+      <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <h2 className="flex items-center gap-3 font-display text-3xl"><span aria-hidden="true" className="h-7 w-2 shrink-0 rounded-full bg-section-mark" />{title}</h2>{aside}
       </div>
       {children}
     </section>
@@ -17,10 +18,10 @@ export function Section({ title, children, aside }: { title: string; children: R
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b-2 border-coral bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
         <Link to="/" search={{}} className="flex items-center gap-2 font-display text-2xl"><AudioLines aria-hidden="true" className="size-5 text-primary" />scrobble<span className="text-primary">.</span></Link>
-        <span className="text-xs text-muted-foreground">your listening record</span>
+        <div className="flex items-center gap-4"><span className="hidden text-xs text-muted-foreground sm:block">your listening record</span><ThemeSwitch /></div>
       </div>
     </header>
   );

@@ -46,19 +46,19 @@ function Dashboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 divide-x divide-border border-y border-border bg-secondary mb-10">
-          <Stat label="Scrobbles" value={nf(d.total)} />
-          <Stat label="Artists" value={nf(d.artists.length)} />
+        <div className="grid grid-cols-2 gap-4 mb-10">
+          <Stat tone="pink" label="Scrobbles" value={nf(d.total)} />
+          <Stat tone="mint" label="Artists" value={nf(d.artists.length)} />
         </div>
 
         <Section title="Top 20 artists">
-          <ol className="divide-y divide-border">
+          <ol className="space-y-2">
             {d.artists.slice(0, 20).map(([slug, n], i) => {
               const a = artistBySlug(slug);
                 if (!a) return null;
               return (
                 <li key={slug}>
-                  <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-secondary">
+                  <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="flex items-center gap-3 rounded-md px-3 py-3 transition-colors hover:bg-secondary">
                     <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
                     <img src={a.portrait} alt={a.name} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
                     <div className="min-w-0 flex-1">
@@ -76,15 +76,15 @@ function Dashboard() {
 
         <div>
           <Section title="Top 10 songs" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r } })} />}>
-            <ol className="divide-y divide-border">
+            <ol className="space-y-2">
               {d.songs.map(([k, n], i) => {
                 const [slug, track] = k.split("|") as [string, string];
                 const a = artistBySlug(slug);
                 if (!a) return null;
                 return (
-                  <li key={k} className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-secondary">
+                  <li key={k} className="flex items-center gap-3 rounded-md px-3 py-3 transition-colors hover:bg-secondary">
                     <span className="w-5 text-right text-sm text-muted-foreground">{i + 1}</span>
-                    <img src={songCover(slug, track)} alt="" loading="lazy" className="h-10 w-10 rounded object-cover" />
+                    <img src={songCover(slug, track)} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate">{track}</p>
                       <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="text-sm text-muted-foreground hover:text-primary">{a.name}</Link>
@@ -98,11 +98,11 @@ function Dashboard() {
           </Section>
 
           <Section title="Top 8 albums">
-            <ol className="divide-y divide-border">
+            <ol className="space-y-2">
               {d.albums.map(([k, n], i) => {
                 const [slug, album] = k.split("|") as [string, string];
                 return (
-                  <li key={k} className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-secondary">
+                  <li key={k} className="flex items-center gap-3 rounded-md px-3 py-3 transition-colors hover:bg-secondary">
                     <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
                     <img src={albumCover(slug, album)} alt={album} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
                     <div className="min-w-0 flex-1">
@@ -142,11 +142,11 @@ function Dashboard() {
   );
 }
 
-export function Stat({ label, value }: { label: string; value: string }) {
+export function Stat({ label, value, tone = "pink" }: { label: string; value: string; tone?: "pink" | "mint" }) {
   return (
-    <div className="p-5 sm:p-6">
+    <div className={`rounded-lg p-5 sm:p-7 ${tone === "pink" ? "bg-pastel-pink" : "bg-pastel-mint"}`}>
       <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
-      <p className="font-display text-4xl tabular-nums text-primary sm:text-5xl">{value}</p>
+      <p className="font-display text-4xl tabular-nums text-foreground sm:text-5xl">{value}</p>
     </div>
   );
 }

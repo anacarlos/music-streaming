@@ -45,6 +45,11 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-pastel-pink: var(--pastel-pink);
+  --color-pastel-mint: var(--pastel-mint);
+  --color-pastel-blue: var(--pastel-blue);
+  --color-pastel-yellow: var(--pastel-yellow);
+  --color-section-mark: var(--section-mark);
   --color-coral: var(--coral);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -76,24 +81,29 @@
 }
 
 :root {
+  --pastel-pink: oklch(0.89 0.05 350);
+  --pastel-mint: oklch(0.912 0.041 163);
+  --pastel-blue: oklch(0.902 0.038 250);
+  --pastel-yellow: oklch(0.918 0.079 93);
+  --section-mark: oklch(0.902 0.038 250);
   --radius: 0.5rem;
-  --background: oklch(0.97792 0.01075 17.340);
+  --background: oklch(0.99 0.003 250);
   --foreground: oklch(0.26032 0.00000 89.876);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.26032 0.00000 89.876);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.26032 0.00000 89.876);
-  --primary: oklch(0.57520 0.16379 6.527);
+  --primary: oklch(0.46 0.09 166);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.942 0.03 8);
+  --secondary: oklch(0.94 0.027 163);
   --secondary-foreground: oklch(0.26032 0.00000 89.876);
-  --muted: oklch(0.933 0.016 8);
-  --muted-foreground: oklch(0.48 0.018 8);
-  --accent: oklch(0.93 0.04 8);
-  --accent-foreground: oklch(0.57520 0.16379 6.527);
+  --muted: oklch(0.95 0.009 250);
+  --muted-foreground: oklch(0.48 0.015 250);
+  --accent: var(--pastel-mint);
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.875 0.022 8);
+  --border: oklch(0.91 0.009 250);
   --input: oklch(0.875 0.022 8);
   --ring: oklch(0.66643 0.18224 14.694);
   --coral: oklch(0.66643 0.18224 14.694);
@@ -113,20 +123,25 @@
 }
 
 .dark {
+  --pastel-pink: oklch(0.30 0.045 350);
+  --pastel-mint: oklch(0.30 0.037 163);
+  --pastel-blue: oklch(0.30 0.043 250);
+  --pastel-yellow: oklch(0.30 0.037 93);
+  --section-mark: oklch(0.75 0.065 250);
   --radius: 0.5rem;
-  --background: oklch(0.18 0.008 8);
+  --background: oklch(0.19 0.012 250);
   --foreground: oklch(0.97792 0.01075 17.340);
-  --card: oklch(0.225 0.012 8);
+  --card: oklch(0.235 0.014 250);
   --card-foreground: oklch(0.97792 0.01075 17.340);
-  --popover: oklch(0.225 0.012 8);
+  --popover: oklch(0.235 0.014 250);
   --popover-foreground: oklch(0.97792 0.01075 17.340);
-  --primary: oklch(0.66643 0.18224 14.694);
+  --primary: oklch(0.80 0.09 165);
   --primary-foreground: oklch(0.26032 0.00000 89.876);
-  --secondary: oklch(0.28 0.035 8);
+  --secondary: oklch(0.28 0.027 163);
   --secondary-foreground: oklch(0.97792 0.01075 17.340);
   --muted: oklch(0.29 0.02 8);
   --muted-foreground: oklch(0.74 0.018 8);
-  --accent: oklch(0.32 0.04 8);
+  --accent: var(--pastel-mint);
   --accent-foreground: oklch(0.97792 0.01075 17.340);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
@@ -163,4 +178,20 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.music-section:nth-of-type(4n + 1) { --section-mark: var(--pastel-blue); }
+.music-section:nth-of-type(4n + 2) { --section-mark: var(--pastel-pink); }
+.music-section:nth-of-type(4n + 3) { --section-mark: var(--pastel-yellow); }
+.music-section:nth-of-type(4n + 4) { --section-mark: var(--pastel-mint); }
+.music-section ol > li:nth-child(4n + 1) { --row-tint: var(--pastel-blue); }
+.music-section ol > li:nth-child(4n + 2) { --row-tint: var(--pastel-mint); }
+.music-section ol > li:nth-child(4n + 3) { --row-tint: var(--pastel-pink); }
+.music-section ol > li:nth-child(4n + 4) { --row-tint: var(--pastel-yellow); }
+.music-section ol > li { background: color-mix(in oklch, var(--row-tint) 23%, var(--background)); }
+.music-section ol > li > span:first-child,
+.music-section ol > li > a > span:first-child {
+  display: flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem; border-radius: 0.5rem;
+  background: var(--row-tint); color: var(--foreground);
 }
