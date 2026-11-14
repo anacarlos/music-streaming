@@ -52,7 +52,7 @@ function Dashboard() {
           <Stat tone="mint" label="Artistas" value={nf(d.artists.length)} />
         </div>
 
-        <Section title="20 artistas mais ouvidos">
+        <Section title="Top 20 Artistas">
           <ol className="space-y-2">
             {d.artists.slice(0, 20).map(([slug, n], i) => {
               const a = artistBySlug(slug);
@@ -76,7 +76,7 @@ function Dashboard() {
         </Section>
 
         <div>
-          <Section title="10 músicas mais ouvidas" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r }, replace: true, resetScroll: false })} />}>
+          <Section title="Top 10 Músicas" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r }, replace: true, resetScroll: false })} />}>
             <ol className="space-y-2">
               {d.songs.map(([k, n], i) => {
                 const [slug, track] = k.split("|") as [string, string];
@@ -98,7 +98,7 @@ function Dashboard() {
             {d.songs.length === 0 && <Empty />}
           </Section>
 
-          <Section title="8 álbuns mais ouvidos">
+          <Section title="Top 8 Álbuns">
             <ol className="space-y-2">
               {d.albums.map(([k, n], i) => {
                 const [slug, album] = k.split("|") as [string, string];
@@ -126,7 +126,7 @@ function Dashboard() {
           </div>
         </Section>
 
-        <Section title="Géneros">
+        <Section title="Musical Genres">
           <div className="space-y-2">
             {d.genres.map(([g, n]) => (
               <div key={g} className="flex items-center gap-3 text-sm">
