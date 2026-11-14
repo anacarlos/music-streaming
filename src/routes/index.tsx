@@ -63,7 +63,7 @@ function Dashboard() {
                     <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
                     <img src={a.portrait} alt={a.name} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate">{a.name}</p>
+                      <p className="leading-snug">{a.name}</p>
                       <p className="text-sm text-muted-foreground">{genreLabel(a.genre)}</p>
                     </div>
                     <span className="shrink-0 text-sm tabular-nums" aria-label={`${nf(n)} reproduções`}>{nf(n)}</span>
@@ -87,7 +87,7 @@ function Dashboard() {
                     <span className="w-5 text-right text-sm text-muted-foreground">{i + 1}</span>
                     <img src={songCover(slug, track)} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate">{track}</p>
+                       <p className="leading-snug">{track}</p>
                       <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="text-sm text-muted-foreground hover:text-primary">{a.name}</Link>
                     </div>
                     <span className="text-sm tabular-nums">{nf(n)}</span>
@@ -107,7 +107,7 @@ function Dashboard() {
                     <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
                     <img src={albumCover(slug, album)} alt={album} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate">{album}</p>
+                       <p className="leading-snug">{album}</p>
                       <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="text-sm text-muted-foreground hover:text-primary">{artistBySlug(slug)?.name}</Link>
                     </div>
                     <span className="shrink-0 text-sm tabular-nums" aria-label={`Reproduzido ${nf(n)} vezes`}>{nf(n)}×</span>
