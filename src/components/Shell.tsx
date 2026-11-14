@@ -28,10 +28,11 @@ export function Header() {
 }
 
 export function RangeFilter({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
+  const label = RANGES.find((r) => r.value === value)?.label ?? "Período";
   return (
     <Select value={value} onValueChange={(v) => onChange(v as Range)}>
       <SelectTrigger aria-label="Período" className="w-40 gap-2 border-border bg-card text-sm">
-        <SelectValue placeholder="Período" />
+        <span>{label}</span>
       </SelectTrigger>
       <SelectContent>
         {RANGES.map((r) => (
