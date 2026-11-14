@@ -19,3 +19,8 @@
 - [x] Translate dashboard, artist pages, controls, charts, descriptions and error messages.
 - [x] Localize dates, numbers, page metadata and document language.
 - [x] Verify filtering, navigation and phone layout in Portuguese.
+
+# Sidebar layout on the main page
+- [x] Add a left navigation column with section links and a gradient hero card.
+- [x] Show top songs as a table with album and scrobble columns; albums as cover cards.
+- [x] Verify navigation, filtering and layout at desktop, tablet and phone widths.
