@@ -53,7 +53,7 @@ function ArtistPage() {
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-5xl px-4 pb-16">
-        <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+        <div className="grid gap-6 sm:grid-cols-[1fr_280px]">
           <div className="min-w-0">
             <div className="listening-intro on-gradient flex flex-col gap-6 py-12 sm:py-16 sm:flex-row sm:items-end">
               <div className="flex-1">
@@ -149,8 +149,8 @@ function ArtistPage() {
             </Section>
           </div>
 
-          <aside className="min-w-0 lg:pt-16">
-            <div className="music-section glass-panel p-5 lg:sticky lg:top-24">
+          <aside className="min-w-0 sm:pt-16">
+            <div className="music-section glass-panel p-5 sm:sticky sm:top-24">
               <h2 className="mb-4 font-display text-xl font-bold">Reproduzidas recentemente</h2>
               <ul className="space-y-3">
                 {recent.map((s) => (
