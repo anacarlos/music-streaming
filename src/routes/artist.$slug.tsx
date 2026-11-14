@@ -75,14 +75,14 @@ function ArtistPage() {
               </div>
               <ol className="space-y-1">
                 {d.songs.map(([t, n], i) => (
-                  <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-md px-3 py-3 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto]">
-                    <span className="text-sm">{i + 1}</span>
-                    <span className="flex min-w-0 items-center gap-3">
-                      <img src={songCover(slug, t)} alt={`Capa do álbum de ${t}`} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
+                  <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-md px-2 py-2.5 text-xs sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] sm:px-3 lg:text-sm">
+                    <span>{i + 1}</span>
+                    <span className="flex min-w-0 items-center gap-2">
+                      <img src={songCover(slug, t)} alt={`Capa do álbum de ${t}`} loading="lazy" className="h-8 w-8 shrink-0 rounded object-cover lg:h-10 lg:w-10" />
                       <span className="min-w-0 flex-1 truncate">{t}{a.favs.includes(t) && <span className="ml-1 text-primary">♥</span>}</span>
                     </span>
-                    <span className="hidden min-w-0 truncate text-sm text-muted-foreground sm:block">{a.albums.find((al) => al.tracks.includes(t))?.title ?? "—"}</span>
-                    <span className="text-right text-sm tabular-nums">{nf(n)}</span>
+                    <span className="hidden min-w-0 truncate text-muted-foreground sm:block">{a.albums.find((al) => al.tracks.includes(t))?.title ?? "—"}</span>
+                    <span className="text-right tabular-nums">{nf(n)}</span>
                   </li>
                 ))}
               </ol>
@@ -95,14 +95,14 @@ function ArtistPage() {
               </div>
               <div className="space-y-1">
                 {d.albums.map((al) => (
-                  <div key={al.title} className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-md px-3 py-3">
-                    <span className="flex min-w-0 items-center gap-3">
-                      <img src={al.cover} alt={al.title} loading="lazy" className="h-12 w-12 shrink-0 rounded object-cover" />
+                  <div key={al.title} className="grid grid-cols-[1fr_auto] items-center gap-2 rounded-md px-2 py-2.5 text-xs sm:px-3 lg:text-sm">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <img src={al.cover} alt={al.title} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover lg:h-12 lg:w-12" />
                       <span className="min-w-0 flex-1 truncate font-medium">{al.title}</span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="text-sm tabular-nums">{al.heard}/{al.tracks.length}</span>
-                      <span className="h-1.5 w-20 rounded-full bg-muted"><span className="block h-1.5 rounded-full bg-primary" style={{ width: `${(al.heard / al.tracks.length) * 100}%` }} /></span>
+                      <span className="tabular-nums">{al.heard}/{al.tracks.length}</span>
+                      <span className="h-1.5 w-16 rounded-full bg-muted lg:w-20"><span className="block h-1.5 rounded-full bg-primary" style={{ width: `${(al.heard / al.tracks.length) * 100}%` }} /></span>
                     </span>
                   </div>
                 ))}
@@ -114,7 +114,7 @@ function ArtistPage() {
                 {a.similar.map((s) => { const b = artistBySlug(s); if (!b) return null; return (
                   <Link key={s} to="/artist/$slug" params={{ slug: s }} search={{ range }} className="group text-center">
                     <img src={b.portrait} alt={b.name} loading="lazy" className="aspect-square w-full rounded-full object-cover transition-transform group-hover:scale-105" />
-                    <p className="mt-2 truncate text-sm">{b.name}</p>
+                    <p className="mt-2 truncate text-xs lg:text-sm">{b.name}</p>
                   </Link>); })}
               </div>
             </Section>
@@ -151,16 +151,16 @@ function ArtistPage() {
 
           <aside className="min-w-0 sm:pt-16">
             <div className="music-section glass-panel p-5 sm:sticky sm:top-24">
-              <h2 className="mb-4 font-display text-xl font-bold">Reproduzidas recentemente</h2>
-              <ul className="space-y-3">
+              <h2 className="mb-4 font-display text-lg font-bold">Reproduzidas recentemente</h2>
+              <ul className="space-y-2.5">
                 {recent.map((s) => (
-                  <li key={s.ts} className="flex items-center gap-3 text-sm">
-                    <img src={songCover(slug, s.track)} alt={`Capa do álbum de ${s.track}`} loading="lazy" className="h-11 w-11 shrink-0 rounded object-cover" />
+                  <li key={s.ts} className="flex items-center gap-2 text-xs">
+                    <img src={songCover(slug, s.track)} alt={`Capa do álbum de ${s.track}`} loading="lazy" className="h-9 w-9 shrink-0 rounded object-cover" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium">{s.track}</span>
-                      <span className="block truncate text-xs text-muted-foreground">{fmtDate(s.ts)}</span>
+                      <span className="block truncate text-[10px] text-muted-foreground">{fmtDate(s.ts)}</span>
                     </span>
-                    <PlayCircle aria-hidden="true" className="size-6 shrink-0 text-primary" />
+                    <PlayCircle aria-hidden="true" className="size-5 shrink-0 text-primary" />
                   </li>
                 ))}
               </ul>
