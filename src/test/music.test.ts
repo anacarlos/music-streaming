@@ -13,10 +13,14 @@ describe("Music catalog", () => {
       }
     }
   });
-  it("shows at least 5 similar artists for every artist", () => {
+  it("shows at least 5 similar artists, led by the same music genre", () => {
     for (const artist of ARTISTS) {
       expect(artist.similar.length).toBeGreaterThanOrEqual(5);
       expect(artist.similar).not.toContain(artist.slug);
+      const sameGenre = ARTISTS.filter((b) => b !== artist && b.genre === artist.genre);
+      const expected = Math.min(sameGenre.length, 6);
+      const leading = artist.similar.slice(0, expected).map((slug) => ARTISTS.find((b) => b.slug === slug));
+      for (const b of leading) expect(b?.genre).toBe(artist.genre);
     }
   });
   it("replaces excess Phoebe Bridgers and Radiohead songs with other artists", () => {

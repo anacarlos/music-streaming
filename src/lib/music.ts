@@ -66,11 +66,25 @@ export const ARTISTS: Artist[] = RAW.map(([name, genre, tags], i) => {
     similar: [],
   };
 });
+// Genres that sit close together, used to fill the similar-artists row by musical style.
+const RELATED_GENRES: Record<string, string[]> = {
+  Indie: ["Alternative", "Rock", "Folk"],
+  Alternative: ["Indie", "Rock", "Electronic"],
+  Pop: ["R&B", "Electronic", "Indie"],
+  "Hip-Hop": ["R&B", "Pop"],
+  Electronic: ["Alternative", "Pop", "Psychedelic"],
+  Rock: ["Indie", "Alternative", "Folk"],
+  "R&B": ["Hip-Hop", "Pop"],
+  Psychedelic: ["Alternative", "Electronic", "Rock"],
+  Latin: ["Pop", "R&B"],
+  Folk: ["Indie", "Rock", "Alternative"],
+};
 for (const a of ARTISTS) {
-  const matches = ARTISTS.filter((b) => b !== a && (b.genre === a.genre || b.tags.some((t) => a.tags.includes(t))));
-  // Always show at least 5: fill any gap with the closest remaining artists in catalog order.
-  const fill = ARTISTS.filter((b) => b !== a && !matches.includes(b));
-  a.similar = [...matches, ...fill].slice(0, Math.max(6, 5)).map((b) => b.slug);
+  const sameGenre = ARTISTS.filter((b) => b !== a && b.genre === a.genre);
+  // Fill the row with artists from related genres, then anyone left, so it always shows at least 5.
+  const related = (RELATED_GENRES[a.genre] ?? []).flatMap((g) => ARTISTS.filter((b) => b !== a && b.genre === g && !sameGenre.includes(b)));
+  const rest = ARTISTS.filter((b) => b !== a && !sameGenre.includes(b) && !related.includes(b));
+  a.similar = [...sameGenre, ...related, ...rest].slice(0, 6).map((b) => b.slug);
 }
 export const artistBySlug = (slug: string) => ARTISTS.find((a) => a.slug === slug);
 export const albumCover = (slug: string, album: string) => artistBySlug(slug)?.albums.find((a) => a.title === album)?.cover;
