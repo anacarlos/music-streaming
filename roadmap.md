@@ -9,3 +9,8 @@
 - [x] Apply mixed pastel colors and roomier ranked lists.
 - [x] Add automatic dark mode and a manual switch.
 - [x] Verify theme behavior, filtering, and responsive pages.
+
+# Reference redesign
+- [x] Match charcoal surfaces, restrained lighting, pink accents, and bold headings across music pages.
+- [x] Retain appearance controls with the reference's dark appearance as the new default.
+- [ ] Verify dashboard filtering, artist navigation, and phone layout.
