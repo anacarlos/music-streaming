@@ -50,11 +50,11 @@ function ArtistPage() {
       <Header />
       <main className="mx-auto max-w-5xl px-4 pb-16">
         <div className="flex flex-col gap-6 py-8 sm:flex-row sm:items-end">
-          <img src={a.portrait} alt={a.name} className="h-40 w-40 rounded-xl object-cover sm:h-48 sm:w-48" />
+          <img src={a.portrait} alt={a.name} className="h-40 w-40 rounded-lg border border-border object-cover sm:h-48 sm:w-48" />
           <div className="flex-1">
             <p className="text-xs uppercase tracking-widest text-muted-foreground">{a.genre}</p>
             <h1 className="font-display text-4xl sm:text-5xl">{a.name}</h1>
-            <div className="mt-3 flex flex-wrap gap-2">{a.tags.map((t) => <span key={t} className="rounded-full border border-border px-3 py-0.5 text-sm">{t}</span>)}</div>
+            <div className="mt-3 flex flex-wrap gap-2">{a.tags.map((t) => <span key={t} className="rounded-full bg-secondary px-3 py-1 text-xs text-primary">{t}</span>)}</div>
           </div>
         </div>
 
@@ -73,7 +73,7 @@ function ArtistPage() {
           </div>
         </Section>
 
-        <div className="grid gap-x-10 lg:grid-cols-2">
+        <div className="space-y-0">
           <Section title="Top 10 songs">
             <ol className="space-y-2">
               {d.songs.map(([t, n], i) => (
@@ -149,9 +149,9 @@ function ArtistPage() {
 }
 function Box({ label, value, small }: { label: string; value: string; small?: boolean }) {
   return (
-    <div className="rounded-xl border border-border p-4">
+    <div className="rounded-lg border border-border bg-card p-4">
       <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
-      <p className={small ? "mt-1 text-sm" : "font-display text-3xl"}>{value}</p>
+      <p className={small ? "mt-1 text-sm" : "font-display text-3xl tabular-nums text-primary"}>{value}</p>
     </div>
   );
 }
