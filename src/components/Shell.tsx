@@ -7,7 +7,7 @@ import { RANGES, type Range } from "@/lib/music";
 
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="music-section py-10 sm:py-12 border-t border-border">
+    <section className="music-section glass-panel mt-6 p-5 sm:p-8">
       <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
         <h2 className="font-display text-2xl font-bold sm:text-3xl">{title}</h2>{aside}
       </div>
