@@ -1,9 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Header, RangeFilter, Section } from "@/components/Shell";
+import { Header, Section } from "@/components/Shell";
 import { HourBars, HourClock } from "@/components/HourClock";
-import { artistBySlug, countBy, fmtDate, hourBuckets, inRange, isRange, monthly, nf, photo, SCROBBLES, type Range } from "@/lib/music";
+import { artistBySlug, countBy, fmtDate, hourBuckets, inRange, isRange, monthly, nf, songCover, SCROBBLES, type Range } from "@/lib/music";
 import { NotFoundPage } from "@/components/NotFoundPage";
 
 export const Route = createFileRoute("/artist/$slug")({
@@ -26,8 +26,7 @@ export const Route = createFileRoute("/artist/$slug")({
 function ArtistPage() {
   const { slug } = Route.useParams();
   const { range = "30d" } = Route.useSearch();
-  const navigate = Route.useNavigate();
-  const a = artistBySlug(slug)!;
+  const a = artistBySlug(slug);
   const d = useMemo(() => {
     const allTime = SCROBBLES.filter((s) => s.artist === slug);
     const all = inRange(range);
@@ -36,27 +35,28 @@ function ArtistPage() {
     return {
       list, pct: all.length ? (list.length / all.length) * 100 : 0,
       first: allTime[allTime.length - 1]?.ts, last: allTime[0]?.ts,
-      favs: a.favs.length,
+      favs: a?.favs.length ?? 0,
       songs: countBy(list, (s) => s.track).slice(0, 10),
-      albums: a.albums.map((al) => ({ ...al, heard: new Set(list.filter((s) => s.album === al.title).map((s) => s.track)).size, plays: byAlbum.find(([t]) => t === al.title)?.[1] ?? 0 })).sort((x, y) => y.plays - x.plays),
+      albums: (a?.albums ?? []).map((al) => ({ ...al, heard: new Set(list.filter((s) => s.album === al.title).map((s) => s.track)).size, plays: byAlbum.find(([t]) => t === al.title)?.[1] ?? 0 })).sort((x, y) => y.plays - x.plays),
       months: monthly(allTime),
       hours: hourBuckets(list),
     };
   }, [slug, range, a]);
+
+  if (!a) return <NotFoundPage />;
 
   return (
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-5xl px-4 pb-16">
         <div className="flex flex-col gap-6 py-8 sm:flex-row sm:items-end">
-          <img src={photo(a.name, 400)} alt={a.name} className="h-40 w-40 rounded-xl object-cover sm:h-48 sm:w-48" />
+          <img src={a.portrait} alt={a.name} className="h-40 w-40 rounded-xl object-cover sm:h-48 sm:w-48" />
           <div className="flex-1">
             <p className="text-xs uppercase tracking-widest text-muted-foreground">{a.genre}</p>
             <h1 className="font-display text-4xl sm:text-5xl">{a.name}</h1>
             <div className="mt-3 flex flex-wrap gap-2">{a.tags.map((t) => <span key={t} className="rounded-full border border-border px-3 py-0.5 text-sm">{t}</span>)}</div>
           </div>
         </div>
-        <div className="mb-8"><RangeFilter value={range} onChange={(r) => navigate({ search: { range: r } })} /></div>
 
         <Section title="Biography">
           <p className="max-w-prose leading-relaxed text-muted-foreground">{a.bio}</p>
@@ -79,7 +79,8 @@ function ArtistPage() {
               {d.songs.map(([t, n], i) => (
                 <li key={t} className="flex items-center gap-3">
                   <span className="w-5 text-right text-sm text-muted-foreground">{i + 1}</span>
-                  <span className="flex-1 truncate">{t}{a.favs.includes(t) && <span className="ml-1 text-primary">♥</span>}</span>
+                  <img src={songCover(slug, t)} alt={`${t} album cover`} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
+                   <span className="min-w-0 flex-1 truncate">{t}{a.favs.includes(t) && <span className="ml-1 text-primary">♥</span>}</span>
                   <span className="text-sm tabular-nums">{nf(n)}</span>
                 </li>
               ))}
@@ -90,7 +91,7 @@ function ArtistPage() {
             <div className="space-y-3">
               {d.albums.map((al) => (
                 <div key={al.title} className="flex items-center gap-3">
-                  <img src={photo(al.title + slug, 120)} alt={al.title} loading="lazy" className="h-14 w-14 rounded object-cover" />
+                  <img src={al.cover} alt={al.title} loading="lazy" className="h-14 w-14 rounded object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{al.title}</p>
                     <p className="text-sm text-muted-foreground">You listened to {al.heard} of {al.tracks.length} tracks</p>
@@ -124,9 +125,10 @@ function ArtistPage() {
         <Section title="Recently played">
           <ul className="divide-y divide-border">
             {SCROBBLES.filter((s) => s.artist === slug).slice(0, 10).map((s) => (
-              <li key={s.ts} className="flex justify-between gap-4 py-2 text-sm">
-                <span className="min-w-0 truncate">{s.track} <span className="text-muted-foreground">· {s.album}</span></span>
-                <span className="shrink-0 text-muted-foreground">{fmtDate(s.ts)}</span>
+              <li key={s.ts} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3 text-sm">
+                <img src={songCover(slug, s.track)} alt={`${s.track} album cover`} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
+                 <span className="min-w-0 flex-1 truncate">{s.track} <span className="text-muted-foreground">· {s.album}</span></span>
+                <span className="w-full pl-13 text-xs text-muted-foreground sm:w-auto sm:shrink-0 sm:pl-0">{fmtDate(s.ts)}</span>
               </li>
             ))}
           </ul>
@@ -134,9 +136,9 @@ function ArtistPage() {
 
         <Section title="Similar artists">
           <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
-            {a.similar.map((s) => { const b = artistBySlug(s)!; return (
+            {a.similar.map((s) => { const b = artistBySlug(s); if (!b) return null; return (
               <Link key={s} to="/artist/$slug" params={{ slug: s }} search={{ range }} className="group text-center">
-                <img src={photo(b.name, 160)} alt={b.name} loading="lazy" className="aspect-square w-full rounded-full object-cover transition-transform group-hover:scale-105" />
+                <img src={b.portrait} alt={b.name} loading="lazy" className="aspect-square w-full rounded-full object-cover transition-transform group-hover:scale-105" />
                 <p className="mt-2 truncate text-sm">{b.name}</p>
               </Link>); })}
           </div>

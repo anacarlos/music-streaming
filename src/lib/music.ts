@@ -1,3 +1,5 @@
+import { MUSIC_CATALOG } from "@/lib/music-catalog";
+
 export type Range = "24h" | "7d" | "14d" | "30d";
 export const RANGES: { value: Range; label: string; hours: number }[] = [
   { value: "24h", label: "24 hours", hours: 24 },
@@ -7,9 +9,9 @@ export const RANGES: { value: Range; label: string; hours: number }[] = [
 ];
 export const isRange = (v: unknown): v is Range => RANGES.some((r) => r.value === v);
 
-export type Album = { title: string; tracks: string[] };
+export type Album = { title: string; tracks: string[]; cover: string };
 export type Artist = {
-  slug: string; name: string; genre: string; tags: string[]; bio: string;
+  slug: string; name: string; portrait: string; genre: string; tags: string[]; bio: string;
   links: { label: string; url: string }[]; similar: string[]; albums: Album[]; favs: string[];
 };
 export type Scrobble = { artist: string; album: string; track: string; ts: number };
@@ -40,9 +42,6 @@ const RAW: [string, string, string[]][] = [
   ["Solange", "R&B", ["r&b", "soul", "art"]],
   ["Big Thief", "Folk", ["indie folk", "americana", "singer-songwriter"]],
 ];
-const WORDS = ["Midnight","Glass","River","Neon","Velvet","Echo","Paper","Golden","Static","Summer","Hollow","Satellite","Ivory","Wild","Quiet","Silver","Orbit","Bloom","Ghost","Motion","Honey","Cinder","Northern","Blue"];
-const NOUNS = ["Heart","Lights","Room","Dreams","Garden","Waves","Signal","City","Hours","Fever","Tides","Letters","Season","Mirror","Skin","Highway"];
-
 function rng(seed: number) {
   return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 }
@@ -50,14 +49,13 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 
 export const ARTISTS: Artist[] = RAW.map(([name, genre, tags], i) => {
   const r = rng(i * 97 + 13);
-  const pick = (a: string[]) => a[Math.floor(r() * a.length)]!;
-  const albums: Album[] = Array.from({ length: 2 + Math.floor(r() * 3) }, () => ({
-    title: `${pick(WORDS)} ${pick(NOUNS)}`,
-    tracks: Array.from({ length: 8 + Math.floor(r() * 6) }, () => `${pick(WORDS)} ${pick(NOUNS)}`),
-  }));
+  const slug = slugify(name);
+  const catalog = MUSIC_CATALOG[slug];
+  if (!catalog) throw new Error(`Missing music artwork for ${name}`);
+  const albums: Album[] = catalog.albums;
   const allTracks = albums.flatMap((a) => a.tracks);
   return {
-    slug: slugify(name), name, genre, tags, albums,
+    slug, name, portrait: catalog.portrait, genre, tags, albums,
     favs: allTracks.filter(() => r() < 0.15),
     bio: `${name} is an artist widely associated with ${tags.join(", ")}. Over a career spanning several acclaimed records, ${name} has built a devoted following through distinctive songwriting, a recognisable sound and memorable live performances. Their work is often cited as an influence across the ${genre.toLowerCase()} scene.`,
     links: [
@@ -72,7 +70,20 @@ for (const a of ARTISTS) {
   a.similar = ARTISTS.filter((b) => b !== a && (b.genre === a.genre || b.tags.some((t) => a.tags.includes(t)))).slice(0, 6).map((b) => b.slug);
 }
 export const artistBySlug = (slug: string) => ARTISTS.find((a) => a.slug === slug);
-export const photo = (seed: string, size = 300) => `https://picsum.photos/seed/${slugify(seed)}/${size}/${size}`;
+export const albumCover = (slug: string, album: string) => artistBySlug(slug)?.albums.find((a) => a.title === album)?.cover;
+export const songCover = (slug: string, track: string) => artistBySlug(slug)?.albums.find((a) => a.tracks.includes(track))?.cover;
+
+// Keep the sample song chart varied without changing the listening totals.
+export function dashboardSongs(list: Scrobble[]) {
+  const counts = new Map<string, number>();
+  return countBy(list, (s) => `${s.artist}|${s.track}`).filter(([key]) => {
+    const slug = key.split("|")[0] ?? "";
+    const count = counts.get(slug) ?? 0;
+    if (["phoebe-bridgers", "radiohead"].includes(slug) && count >= 2) return false;
+    counts.set(slug, count + 1);
+    return true;
+  }).slice(0, 10);
+}
 
 const HOUR = 3600_000;
 export const NOW = Math.floor(Date.now() / (24 * HOUR)) * 24 * HOUR + 23 * HOUR;
@@ -89,12 +100,15 @@ export const SCROBBLES: Scrobble[] = (() => {
     const n = 20 + Math.floor(r() * 30);
     for (let k = 0; k < n; k++) {
       let x = r() * total, ai = 0;
-      while (x > weights[ai]! && ai < weights.length - 1) { x -= weights[ai]!; ai++; }
-      const a = ARTISTS[ai]!;
-      const al = a.albums[Math.floor(Math.pow(r(), 1.5) * a.albums.length)]!;
-      const track = al.tracks[Math.floor(Math.pow(r(), 2) * al.tracks.length)]!;
+      while (x > (weights[ai] ?? 0) && ai < weights.length - 1) { x -= (weights[ai] ?? 0); ai++; }
+      const a = ARTISTS[ai];
+      if (!a) continue;
+      const al = a.albums[Math.floor(Math.pow(r(), 1.5) * a.albums.length)];
+      if (!al) continue;
+      const track = al.tracks[Math.floor(Math.pow(r(), 2) * al.tracks.length)];
+      if (!track) continue;
       let y = r() * hourTotal, h = 0;
-      while (y > hourW[h]! && h < 23) { y -= hourW[h]!; h++; }
+      while (y > (hourW[h] ?? 0) && h < 23) { y -= (hourW[h] ?? 0); h++; }
       const ts = NOW - d * 24 * HOUR - (23 - h) * HOUR - Math.floor(r() * HOUR);
       out.push({ artist: a.slug, album: al.title, track, ts });
     }
@@ -103,7 +117,7 @@ export const SCROBBLES: Scrobble[] = (() => {
 })();
 
 export function inRange(range: Range, list = SCROBBLES) {
-  const hours = RANGES.find((r) => r.value === range)!.hours;
+  const hours = (RANGES.find((r) => r.value === range)?.hours ?? 720);
   const from = NOW - hours * HOUR;
   return list.filter((s) => s.ts > from);
 }
@@ -114,7 +128,7 @@ export function countBy<T>(list: T[], key: (t: T) => string) {
 }
 export function hourBuckets(list: Scrobble[]) {
   const b = Array<number>(24).fill(0);
-  for (const s of list) b[new Date(s.ts).getUTCHours()]!++;
+  for (const s of list) { const hour = new Date(s.ts).getUTCHours(); b[hour] = (b[hour] ?? 0) + 1; }
   return b;
 }
 export function monthly(list: Scrobble[]) {
