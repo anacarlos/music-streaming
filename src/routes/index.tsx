@@ -52,22 +52,25 @@ function Dashboard() {
         </div>
 
         <Section title="Top 20 artists">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-5">
+          <ol className="divide-y divide-border">
             {d.artists.slice(0, 20).map(([slug, n], i) => {
               const a = artistBySlug(slug);
                 if (!a) return null;
               return (
-                <Link key={slug} to="/artist/$slug" params={{ slug }} search={{ range }} className="group">
-                  <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-                    <img src={a.portrait} alt={a.name} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
-                    <span className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-card text-xs font-medium text-primary">{i + 1}</span>
-                  </div>
-                  <p className="mt-2 truncate font-medium">{a.name}</p>
-                  <p className="text-sm text-muted-foreground">{nf(n)} scrobbles</p>
-                </Link>
+                <li key={slug}>
+                  <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-secondary">
+                    <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
+                    <img src={a.portrait} alt={a.name} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate">{a.name}</p>
+                      <p className="text-sm text-muted-foreground">{a.genre}</p>
+                    </div>
+                    <span className="shrink-0 text-sm tabular-nums" aria-label={`${nf(n)} scrobbles`}>{nf(n)}</span>
+                  </Link>
+                </li>
               );
             })}
-          </div>
+          </ol>
           {d.artists.length === 0 && <Empty />}
         </Section>
 
@@ -95,21 +98,22 @@ function Dashboard() {
           </Section>
 
           <Section title="Top 8 albums">
-            <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
-              {d.albums.map(([k, n]) => {
+            <ol className="divide-y divide-border">
+              {d.albums.map(([k, n], i) => {
                 const [slug, album] = k.split("|") as [string, string];
                 return (
-                  <div key={k} className="min-w-0">
-                    <img src={albumCover(slug, album)} alt={album} loading="lazy" className="aspect-square w-full rounded-lg object-cover" />
-                    <div className="mt-2 min-w-0">
-                      <p className="truncate text-sm font-medium">{album}</p>
-                      <p className="truncate text-xs text-muted-foreground">{artistBySlug(slug)?.name}</p>
-                      <p className="mt-1 text-xs font-medium text-primary">played {nf(n)}×</p>
+                  <li key={k} className="flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-secondary">
+                    <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
+                    <img src={albumCover(slug, album)} alt={album} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate">{album}</p>
+                      <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="text-sm text-muted-foreground hover:text-primary">{artistBySlug(slug)?.name}</Link>
                     </div>
-                  </div>
+                    <span className="shrink-0 text-sm tabular-nums" aria-label={`played ${nf(n)} times`}>{nf(n)}×</span>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
             {d.albums.length === 0 && <Empty />}
           </Section>
         </div>
