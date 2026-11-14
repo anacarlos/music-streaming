@@ -33,3 +33,4 @@ use the editor.
 - Keep the static music catalog separate from listening-history generation so every artist and album can share matching downloaded artwork.
 - Song thumbnails reuse their album artwork so songs retain a consistent visual identity across lists.
 - Keep dashboard song variety separate from play totals so curated sample rankings do not distort listening statistics.
+- Resolve appearance from a device preference plus a locally saved override; browser storage and media queries run only after hydration to keep SSR safe.
