@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Header, RangeFilter, Section } from "@/components/Shell";
+import { Header, RangeFilter, Section, SideNav } from "@/components/Shell";
 import { HourBars, HourClock } from "@/components/HourClock";
 import { ARTISTS, artistBySlug, albumCover, dashboardSongs, songCover, countBy, hourBuckets, inRange, isRange, nf, type Range } from "@/lib/music";
 import { genreLabel } from "@/lib/music-labels";
@@ -35,104 +35,136 @@ function Dashboard() {
     };
   }, [range]);
   const maxGenre = d.genres[0]?.[1] ?? 1;
+  const heroArtists = d.artists.slice(0, 4).map(([slug]) => artistBySlug(slug));
 
   return (
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-5xl px-4 pb-16">
-        <div className="listening-intro on-gradient flex flex-col gap-4 py-12 sm:py-16 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="font-display text-4xl font-bold sm:text-6xl">Feito para si</h1>
-          </div>
-        </div>
+        <div className="grid gap-6 lg:grid-cols-[210px_minmax(0,1fr)]">
+          <SideNav />
 
-
-        <Section title="Top 20 Artistas">
-          <ol className="space-y-2">
-            {d.artists.slice(0, 20).map(([slug, n], i) => {
-              const a = artistBySlug(slug);
-                if (!a) return null;
-              return (
-                <li key={slug}>
-                  <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="flex items-center gap-3 rounded-md px-3 py-3 transition-colors hover:bg-secondary">
-                    <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
-                    <img src={a.portrait} alt={a.name} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
-                    <div className="min-w-0 flex-1">
-                      <p className="leading-snug">{a.name}</p>
-                      <p className="text-sm text-muted-foreground">{genreLabel(a.genre)}</p>
-                    </div>
-                    <span className="shrink-0 text-sm tabular-nums" aria-label={`${nf(n)} reproduções`}>{nf(n)}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-          {d.artists.length === 0 && <Empty />}
-        </Section>
-
-        <div>
-          <Section title="Top 10 Músicas" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r }, replace: true, resetScroll: false })} />}>
-            <ol className="space-y-2">
-              {d.songs.map(([k, n], i) => {
-                const [slug, track] = k.split("|") as [string, string];
-                const a = artistBySlug(slug);
-                if (!a) return null;
-                return (
-                  <li key={k} className="flex items-center gap-3 rounded-md px-3 py-3 transition-colors hover:bg-secondary">
-                    <span className="w-5 text-right text-sm text-muted-foreground">{i + 1}</span>
-                    <img src={songCover(slug, track)} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
-                    <div className="min-w-0 flex-1">
-                       <p className="leading-snug">{track}</p>
-                      <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="text-sm text-muted-foreground hover:text-primary">{a.name}</Link>
-                    </div>
-                    <span className="text-sm tabular-nums">{nf(n)}</span>
-                  </li>
-                );
-              })}
-            </ol>
-            {d.songs.length === 0 && <Empty />}
-          </Section>
-
-          <Section title="Top 8 Álbuns">
-            <ol className="space-y-2">
-              {d.albums.map(([k, n], i) => {
-                const [slug, album] = k.split("|") as [string, string];
-                return (
-                  <li key={k} className="flex items-center gap-3 rounded-md px-3 py-3 transition-colors hover:bg-secondary">
-                    <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
-                    <img src={albumCover(slug, album)} alt={album} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
-                    <div className="min-w-0 flex-1">
-                       <p className="leading-snug">{album}</p>
-                      <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="text-sm text-muted-foreground hover:text-primary">{artistBySlug(slug)?.name}</Link>
-                    </div>
-                    <span className="shrink-0 text-sm tabular-nums" aria-label={`Reproduzido ${nf(n)} vezes`}>{nf(n)}×</span>
-                  </li>
-                );
-              })}
-            </ol>
-            {d.albums.length === 0 && <Empty />}
-          </Section>
-        </div>
-
-        <Section title="Atividade ao longo de 24 horas">
-          <div className="grid items-center gap-8 sm:grid-cols-[260px_1fr]">
-            <HourClock buckets={d.hours} />
-            <HourBars buckets={d.hours} />
-          </div>
-        </Section>
-
-        <Section title="Musical Genres">
-          <div className="space-y-2">
-            {d.genres.map(([g, n]) => (
-              <div key={g} className="flex items-center gap-3 text-sm">
-                <span className="w-24 shrink-0">{genreLabel(g)}</span>
-                <div className="h-2 flex-1 rounded-full bg-muted"><div className="h-2 rounded-full bg-primary" style={{ width: `${(n / maxGenre) * 100}%` }} /></div>
-                <span className="w-12 text-right tabular-nums text-muted-foreground">{nf(n)}</span>
+          <div className="min-w-0">
+            <section id="topo" className="hero-panel on-gradient mt-6 scroll-mt-28 p-6 sm:p-10">
+              <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground">Painel de escutas</p>
+                  <h1 className="mt-3 font-display text-4xl font-bold sm:text-6xl">Feito para si</h1>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+                    Um registo do que ouves: artistas, músicas e álbuns mais ouvidos, a atividade ao longo do dia e os teus géneros.
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {d.genres.slice(0, 3).map(([g]) => (
+                      <span key={g} className="rounded-full border border-foreground/25 bg-foreground/15 px-3 py-1 text-xs text-foreground backdrop-blur">{genreLabel(g)}</span>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a href="#musicas" className="hero-btn rounded-full px-5 py-2.5 text-sm font-medium transition-colors">Ver músicas</a>
+                    <a href="#albums" className="hero-btn-ghost rounded-full px-5 py-2.5 text-sm font-medium transition-colors">Ver álbuns</a>
+                  </div>
+                </div>
+                <div className="grid shrink-0 grid-cols-2 gap-2 sm:w-[228px]">
+                  {heroArtists.map((a) => a && (
+                    <Link key={a.slug} to="/artist/$slug" params={{ slug: a.slug }} search={{ range }} className="group">
+                      <img src={a.portrait} alt={a.name} loading="lazy" className="aspect-square w-full rounded-lg object-cover transition-transform group-hover:scale-105" />
+                    </Link>
+                  ))}
+                </div>
               </div>
-            ))}
+            </section>
+
+            <Section id="musicas" title="Top 10 Músicas" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r }, replace: true, resetScroll: false })} />}>
+              <div className="mb-2 hidden grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] gap-3 px-3 text-xs uppercase tracking-widest text-muted-foreground sm:grid">
+                <span>#</span><span>Nome</span><span>Álbum</span><span className="text-right">Scrobbles</span>
+              </div>
+              <ol className="space-y-1">
+                {d.songs.map(([k, n], i) => {
+                  const [slug, track] = k.split("|") as [string, string];
+                  const a = artistBySlug(slug);
+                  if (!a) return null;
+                  return (
+                    <li key={k} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-2 py-2.5 text-xs sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] sm:px-3 lg:text-sm">
+                      <span>{i + 1}</span>
+                      <span className="flex min-w-0 items-center gap-2">
+                        <img src={songCover(slug, track)} alt="" loading="lazy" className="h-8 w-8 shrink-0 rounded object-cover lg:h-10 lg:w-10" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block leading-snug">{track}</span>
+                          <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="block text-xs text-muted-foreground hover:text-primary">{a.name}</Link>
+                        </span>
+                      </span>
+                      <span className="hidden min-w-0 leading-snug text-muted-foreground sm:block">{a.albums.find((al) => al.tracks.includes(track))?.title ?? "—"}</span>
+                      <span className="text-right tabular-nums">{nf(n)}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+              {d.songs.length === 0 && <Empty />}
+            </Section>
+
+            <Section id="albums" title="Top 8 Álbuns">
+              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {d.albums.map(([k, n]) => {
+                  const [slug, album] = k.split("|") as [string, string];
+                  const a = artistBySlug(slug);
+                  return (
+                    <li key={k}>
+                      <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="group block">
+                        <img src={albumCover(slug, album)} alt={album} loading="lazy" className="aspect-square w-full rounded-lg object-cover transition-transform group-hover:scale-105" />
+                        <p className="mt-2 text-sm font-medium leading-snug">{album}</p>
+                        <p className="text-xs text-muted-foreground">{a?.name}</p>
+                        <p className="mt-1 text-xs tabular-nums text-muted-foreground">{nf(n)} reproduções</p>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              {d.albums.length === 0 && <Empty />}
+            </Section>
+
+            <Section id="artistas" title="Top 20 Artistas">
+              <ol className="space-y-2">
+                {d.artists.slice(0, 20).map(([slug, n], i) => {
+                  const a = artistBySlug(slug);
+                  if (!a) return null;
+                  return (
+                    <li key={slug}>
+                      <Link to="/artist/$slug" params={{ slug }} search={{ range }} className="flex items-center gap-3 rounded-md px-3 py-3 transition-colors hover:bg-secondary">
+                        <span className="w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
+                        <img src={a.portrait} alt={a.name} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" />
+                        <div className="min-w-0 flex-1">
+                          <p className="leading-snug">{a.name}</p>
+                          <p className="text-sm text-muted-foreground">{genreLabel(a.genre)}</p>
+                        </div>
+                        <span className="shrink-0 text-sm tabular-nums" aria-label={`${nf(n)} reproduções`}>{nf(n)}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+              {d.artists.length === 0 && <Empty />}
+            </Section>
+
+            <Section id="atividade" title="Atividade ao longo de 24 horas">
+              <div className="grid items-center gap-8 sm:grid-cols-[260px_1fr]">
+                <HourClock buckets={d.hours} />
+                <HourBars buckets={d.hours} />
+              </div>
+            </Section>
+
+            <Section id="generos" title="Musical Genres">
+              <div className="space-y-2">
+                {d.genres.map(([g, n]) => (
+                  <div key={g} className="flex items-center gap-3 text-sm">
+                    <span className="w-24 shrink-0">{genreLabel(g)}</span>
+                    <div className="h-2 flex-1 rounded-full bg-muted"><div className="h-2 rounded-full bg-primary" style={{ width: `${(n / maxGenre) * 100}%` }} /></div>
+                    <span className="w-12 text-right tabular-nums text-muted-foreground">{nf(n)}</span>
+                  </div>
+                ))}
+              </div>
+            </Section>
+            <p className="text-xs text-muted-foreground">{ARTISTS.length} artistas na biblioteca · dados de exemplo</p>
           </div>
-        </Section>
-        <p className="text-xs text-muted-foreground">{ARTISTS.length} artistas na biblioteca · dados de exemplo</p>
+        </div>
       </main>
     </div>
   );
