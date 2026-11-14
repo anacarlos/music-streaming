@@ -1,11 +1,12 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { RANGES, type Range } from "@/lib/music";
 
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
   return (
     <section className="py-8 border-t border-border">
-      <div className="mb-4 flex items-baseline justify-between gap-4">
+      <div className="mb-4 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
         <h2 className="font-display text-2xl">{title}</h2>{aside}
       </div>
       {children}
@@ -26,12 +27,12 @@ export function Header() {
 
 export function RangeFilter({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
   return (
-    <div className="inline-flex rounded-full border border-border p-1 text-sm" role="tablist" aria-label="Time range">
+    <div className="inline-grid grid-cols-4 rounded-full border border-border p-1 text-sm" role="tablist" aria-label="Time range">
       {RANGES.map((r) => (
-        <button key={r.value} role="tab" aria-selected={value === r.value} onClick={() => onChange(r.value)}
-          className={`rounded-full px-3 py-1 transition-colors ${value === r.value ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}>
+        <Button variant="ghost" size="sm" key={r.value} role="tab" aria-selected={value === r.value} onClick={() => onChange(r.value)}
+          className={`h-8 rounded-full px-2 text-xs sm:px-3 sm:text-sm transition-colors ${value === r.value ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}>
           {r.label}
-        </button>
+        </Button>
       ))}
     </div>
   );
