@@ -47,10 +47,6 @@ function Dashboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <Stat tone="pink" label="Reproduções" value={nf(d.total)} />
-          <Stat tone="mint" label="Artistas" value={nf(d.artists.length)} />
-        </div>
 
         <Section title="Top 20 Artistas">
           <ol className="space-y-2">
