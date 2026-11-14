@@ -1,8 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { AudioLines } from "lucide-react";
+import { AudioLines, ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
-import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RANGES, type Range } from "@/lib/music";
 
 export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
@@ -29,14 +29,17 @@ export function Header() {
 
 export function RangeFilter({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
   return (
-    <div className="inline-grid grid-cols-4 rounded-lg border border-border bg-card p-1 text-sm" role="tablist" aria-label="Time range">
-      {RANGES.map((r) => (
-        <Button variant="ghost" size="sm" key={r.value} role="tab" aria-selected={value === r.value} onClick={() => onChange(r.value)}
-          className={`h-8 rounded-md px-2 text-xs sm:px-3 sm:text-sm transition-colors ${value === r.value ? "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
-          {r.label}
-        </Button>
-      ))}
-    </div>
+    <Select value={value} onValueChange={(v) => onChange(v as Range)}>
+      <SelectTrigger aria-label="Time range" className="w-40 gap-2 border-border bg-card text-sm">
+        <SelectValue placeholder="Time range" />
+        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+      </SelectTrigger>
+      <SelectContent>
+        {RANGES.map((r) => (
+          <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 export { useNavigate };

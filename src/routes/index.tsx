@@ -75,7 +75,7 @@ function Dashboard() {
         </Section>
 
         <div>
-          <Section title="Top 10 songs" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r } })} />}>
+          <Section title="Top 10 songs" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r }, replace: true, resetScroll: false })} />}>
             <ol className="space-y-2">
               {d.songs.map(([k, n], i) => {
                 const [slug, track] = k.split("|") as [string, string];
