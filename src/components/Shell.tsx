@@ -1,13 +1,13 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { AudioLines } from "lucide-react";
+import { AudioLines, Clock, Disc3, ListMusic, Sparkles, Tags, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RANGES, type Range } from "@/lib/music";
 
-export function Section({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
+export function Section({ title, children, aside, id }: { title: string; children: ReactNode; aside?: ReactNode; id?: string }) {
   return (
-    <section className="music-section glass-panel mt-6 p-5 sm:p-8">
+    <section id={id} className="music-section glass-panel mt-6 scroll-mt-28 p-5 sm:p-8">
       <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
         <h2 className="font-display text-2xl font-bold sm:text-3xl">{title}</h2>{aside}
       </div>
