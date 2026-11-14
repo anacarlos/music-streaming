@@ -69,6 +69,29 @@ function ArtistPage() {
               <div className="mt-4 flex flex-wrap gap-4 text-sm">{a.links.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-primary">{l.label} ↗</a>)}</div>
             </Section>
 
+            <Section title="Resumo">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <Box label="Reproduções" value={nf(d.list.length)} />
+                <Box label="Do teu total de reproduções" value={`${d.pct.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`} />
+                <Box label="Favoritas" value={nf(d.favs)} />
+                <Box label="Primeira reprodução" value={d.first ? fmtDate(d.first) : "—"} small />
+                <Box label="Última reprodução" value={d.last ? fmtDate(d.last) : "—"} small />
+              </div>
+            </Section>
+
+            <Section title="Scrobbles" aside={<span className="text-xs text-muted-foreground">últimos 12 meses</span>}>
+              <div className="h-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={d.months} margin={{ left: -20, right: 8 }}>
+                    <XAxis dataKey="month" tickLine={false} axisLine={false} fontSize={11} stroke="var(--muted-foreground)" />
+                    <YAxis tickLine={false} axisLine={false} fontSize={11} stroke="var(--muted-foreground)" />
+                    <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8 }} />
+                    <Area type="monotone" dataKey="count" name="Reproduções" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.15} strokeWidth={2} />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </Section>
+
             <Section title="Top 10 músicas">
               <div className="mb-2 hidden grid-cols-[1fr_auto] gap-3 px-3 text-xs uppercase tracking-widest text-muted-foreground sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
                 <span>Nome</span><span className="hidden sm:block">Álbum</span><span className="text-right">Scrobbles</span>
@@ -89,7 +112,7 @@ function ArtistPage() {
               {d.songs.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma reprodução neste período.</p>}
             </Section>
 
-            <Section title="Álbuns">
+            <Section title="Top álbuns">
               <div className="mb-2 grid grid-cols-[1fr_auto] gap-3 px-3 text-xs uppercase tracking-widest text-muted-foreground">
                 <span>Nome</span><span className="text-right">Ouviste X/Y faixas</span>
               </div>
@@ -109,6 +132,12 @@ function ArtistPage() {
               </div>
             </Section>
 
+            <Section title="Relógio" aside={<span className="text-xs text-muted-foreground">24 intervalos horários · UTC</span>}>
+              <div className="grid items-center gap-8 sm:grid-cols-[260px_1fr]">
+                <HourClock buckets={d.hours} /><HourBars buckets={d.hours} />
+              </div>
+            </Section>
+
             <Section title="Rádio do artista">
               <div className="grid grid-cols-3 gap-4 sm:grid-cols-6">
                 {a.similar.map((s) => { const b = artistBySlug(s); if (!b) return null; return (
@@ -116,35 +145,6 @@ function ArtistPage() {
                     <img src={b.portrait} alt={b.name} loading="lazy" className="aspect-square w-full rounded-full object-cover transition-transform group-hover:scale-105" />
                     <p className="mt-2 text-xs leading-snug lg:text-sm">{b.name}</p>
                   </Link>); })}
-              </div>
-            </Section>
-
-            <Section title="Resumo">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                <Box label="Reproduções" value={nf(d.list.length)} />
-                <Box label="Do teu total de reproduções" value={`${d.pct.toLocaleString("pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`} />
-                <Box label="Favoritas" value={nf(d.favs)} />
-                <Box label="Primeira reprodução" value={d.first ? fmtDate(d.first) : "—"} small />
-                <Box label="Última reprodução" value={d.last ? fmtDate(d.last) : "—"} small />
-              </div>
-            </Section>
-
-            <Section title="Reproduções por mês" aside={<span className="text-xs text-muted-foreground">últimos 12 meses</span>}>
-              <div className="h-56">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={d.months} margin={{ left: -20, right: 8 }}>
-                    <XAxis dataKey="month" tickLine={false} axisLine={false} fontSize={11} stroke="var(--muted-foreground)" />
-                    <YAxis tickLine={false} axisLine={false} fontSize={11} stroke="var(--muted-foreground)" />
-                    <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8 }} />
-                    <Area type="monotone" dataKey="count" name="Reproduções" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.15} strokeWidth={2} />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </Section>
-
-            <Section title="Relógio de 24 horas" aside={<span className="text-xs text-muted-foreground">24 intervalos horários · UTC</span>}>
-              <div className="grid items-center gap-8 sm:grid-cols-[260px_1fr]">
-                <HourClock buckets={d.hours} /><HourBars buckets={d.hours} />
               </div>
             </Section>
           </div>
