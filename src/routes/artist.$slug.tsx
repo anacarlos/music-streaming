@@ -54,7 +54,7 @@ function ArtistPage() {
           <div className="flex-1">
             <p className="text-xs uppercase tracking-widest text-muted-foreground">{a.genre}</p>
             <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">{a.name}</h1>
-            <div className="mt-3 flex flex-wrap gap-2">{a.tags.map((t) => <span key={t} className="rounded-full bg-secondary px-3 py-1 text-xs text-primary">{t}</span>)}</div>
+            <div className="mt-3 flex flex-wrap gap-2">{a.tags.map((t) => <span key={t} className="rounded-full border border-foreground/25 bg-foreground/15 px-3 py-1 text-xs text-foreground backdrop-blur">{t}</span>)}</div>
           </div>
         </div>
 
