@@ -42,8 +42,7 @@ function Dashboard() {
       <main className="mx-auto max-w-5xl px-4 pb-16">
         <div className="listening-intro on-gradient flex flex-col gap-4 py-12 sm:py-16 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-widest text-primary">Visão geral</p>
-            <h1 className="mt-3 font-display text-4xl font-bold sm:text-6xl">Feito para si</h1>
+            <h1 className="font-display text-4xl font-bold sm:text-6xl">Feito para si</h1>
           </div>
         </div>
 
