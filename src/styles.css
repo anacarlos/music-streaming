@@ -196,15 +196,42 @@
   --pastel-pink: oklch(0.23 0.015 345);
   --pastel-mint: oklch(0.23 0.015 280);
 }
+/* Page gradient requested by the user: #000000 → #6368AD → #6C0036 → #EC489A at 270deg, on every page and both modes. */
+:root, .dark {
+  --page-gradient: linear-gradient(270deg, oklch(0 0 0) 0%, oklch(0.54 0.1 279) 35%, oklch(0.33 0.14 357) 68%, oklch(0.66 0.22 355) 100%);
+  --on-gradient: oklch(0.985 0.005 340);
+  --on-gradient-muted: oklch(0.9 0.03 340);
+  --on-gradient-accent: oklch(0.88 0.09 350);
+}
+:root { --glass: color-mix(in oklch, var(--card) 88%, transparent); --glass-border: oklch(1 0 0 / 0.55); }
+.dark { --glass: color-mix(in oklch, var(--card) 80%, transparent); --glass-border: oklch(1 0 0 / 0.1); }
+html { background-color: oklch(0.2 0.05 320); }
 body {
-  background-image: linear-gradient(115deg, transparent 10%, var(--ambient-plum) 40%, var(--ambient-indigo) 80%, transparent);
+  background-color: transparent;
+  background-image: var(--page-gradient);
   background-attachment: fixed;
 }
-.listening-intro { background: linear-gradient(120deg, transparent 15%, var(--ambient-plum), var(--ambient-indigo)); }
+/* Frosted reading surfaces keep text legible on the gradient. */
+.glass-panel {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: calc(var(--radius) + 8px);
+  box-shadow: 0 20px 50px -24px oklch(0 0 0 / 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+/* Text that sits directly on the gradient is always light. */
+.on-gradient {
+  --foreground: var(--on-gradient);
+  --muted-foreground: var(--on-gradient-muted);
+  --primary: var(--on-gradient-accent);
+  color: var(--foreground);
+}
+.on-gradient h1 { text-shadow: 0 2px 24px oklch(0 0 0 / 0.35); }
 .listening-stat { background-image: var(--surface-sheen); }
 .music-section ol > li {
   color: var(--foreground);
-  background-color: var(--card);
+  background-color: color-mix(in oklch, var(--muted) 70%, transparent);
   background-image: var(--surface-sheen);
   border: 1px solid var(--border);
   border-radius: var(--radius);

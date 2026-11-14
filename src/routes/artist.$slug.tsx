@@ -49,7 +49,7 @@ function ArtistPage() {
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-5xl px-4 pb-16">
-        <div className="listening-intro flex flex-col gap-6 py-12 sm:py-16 sm:flex-row sm:items-end">
+        <div className="listening-intro on-gradient flex flex-col gap-6 py-12 sm:py-16 sm:flex-row sm:items-end">
           <img src={a.portrait} alt={a.name} className="h-40 w-40 rounded-lg border border-border object-cover sm:h-48 sm:w-48" />
           <div className="flex-1">
             <p className="text-xs uppercase tracking-widest text-muted-foreground">{a.genre}</p>
