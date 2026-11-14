@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button";
 import { parseTheme, resolveTheme, type ThemePreference } from "@/lib/theme";
 
 export function ThemeSwitch() {
-  const [preference, setPreference] = useState<ThemePreference>("system");
+  const [preference, setPreference] = useState<ThemePreference>("dark");
   const [systemDark, setSystemDark] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    try { setPreference(parseTheme(localStorage.getItem("scrobble-theme"))); } catch { /* Storage may be disabled. */ }
+    try { setPreference(parseTheme(localStorage.getItem("scrobble-theme") ?? "dark")); } catch { /* Storage may be disabled. */ }
     setSystemDark(media.matches);
     const update = () => setSystemDark(media.matches);
     media.addEventListener("change", update);
