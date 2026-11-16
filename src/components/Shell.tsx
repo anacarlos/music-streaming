@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { AudioLines, Clock, Disc3, ListMusic, Sparkles, Tags, Users } from "lucide-react";
+import { AudioLines, CalendarDays, Clock, Disc3, ListMusic, Sparkles, Tags, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
@@ -46,6 +46,7 @@ const NAV_GROUPS: { title: string; items: { href: string; label: string; icon: t
     title: "Explorar",
     items: [
       { href: "#topo", label: "Painel", icon: Sparkles },
+      { href: "#anos", label: "Anos", icon: CalendarDays },
       { href: "#generos", label: "Géneros", icon: Tags },
       { href: "#atividade", label: "Atividade", icon: Clock },
     ],

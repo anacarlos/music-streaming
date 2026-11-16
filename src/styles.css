@@ -51,6 +51,7 @@
   --color-pastel-yellow: var(--pastel-yellow);
   --color-section-mark: var(--section-mark);
   --color-coral: var(--coral);
+  --color-retention-recent: var(--retention-recent);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -188,9 +189,11 @@
   --primary-foreground: oklch(0.99 0 0);
   --pastel-pink: oklch(0.965 0.009 350);
   --pastel-mint: oklch(0.965 0.009 280);
+  --retention-recent: oklch(0.56 0.11 280);
 }
 .dark {
   --primary: oklch(0.66 0.21 350);
+  --retention-recent: oklch(0.72 0.12 280);
   --ambient-plum: oklch(0.36 0.15 350 / 0.22);
   --ambient-indigo: oklch(0.56 0.11 280 / 0.14);
   --pastel-pink: oklch(0.23 0.015 345);

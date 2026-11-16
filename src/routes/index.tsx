@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Header, RangeFilter, Section, SideNav } from "@/components/Shell";
 import { HourBars, HourClock } from "@/components/HourClock";
-import { ARTISTS, artistBySlug, albumCover, dashboardSongs, songCover, countBy, hourBuckets, inRange, isRange, nf, type Range } from "@/lib/music";
+import { ARTISTS, artistBySlug, albumCover, dashboardSongs, songCover, countBy, hourBuckets, inRange, isRange, nf, yearSummaries, HISTORY_YEARS, type Range } from "@/lib/music";
 import { genreLabel } from "@/lib/music-labels";
 
 export const Route = createFileRoute("/")({
@@ -36,6 +36,7 @@ function Dashboard() {
   }, [range]);
   const maxGenre = d.genres[0]?.[1] ?? 1;
   const heroArtists = d.artists.slice(0, 4).map(([slug]) => artistBySlug(slug));
+  const years = useMemo(() => yearSummaries(), []);
 
   return (
     <div className="min-h-screen">
@@ -142,6 +143,34 @@ function Dashboard() {
                 })}
               </ol>
               {d.artists.length === 0 && <Empty />}
+            </Section>
+
+            <Section id="anos" title="O que ficou de cada ano" aside={<span className="text-xs text-muted-foreground">desde {HISTORY_YEARS[0]}</span>}>
+              <p className="mb-5 max-w-prose text-sm leading-relaxed text-muted-foreground">
+                Cada ano apresentou-te gente nova. Alguns ainda tocam hoje, outros ficaram num tempo. Toca num ano para rever quem te acompanhou.
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                {years.map((y) => {
+                  const pct = y.discovered ? Math.round((y.still / y.discovered) * 100) : 0;
+                  return (
+                    <Link key={y.year} to="/ano/$year" params={{ year: String(y.year) }} className="group rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-display text-2xl font-bold">{y.year}</span>
+                        <span className={`text-sm tabular-nums ${y.recent ? "text-retention-recent" : "text-primary"}`}>{pct}%</span>
+                      </div>
+                      <div className="mt-3 flex -space-x-2">
+                        {y.top.map((t) => {
+                          const a = artistBySlug(t.slug);
+                          return a && <img key={t.slug} src={a.portrait} alt={a.name} loading="lazy" className="h-9 w-9 rounded-full border-2 border-card object-cover" />;
+                        })}
+                      </div>
+                      <p className="mt-3 text-xs leading-snug text-muted-foreground">{y.discovered} novos · {y.still} continuam nos teus ouvidos</p>
+                      <div className="mt-2 h-1.5 rounded-full bg-muted"><div className={`h-1.5 rounded-full ${y.recent ? "bg-retention-recent" : "bg-primary"}`} style={{ width: `${pct}%` }} /></div>
+                    </Link>
+                  );
+                })}
+              </div>
+              <p className="mt-4 text-xs text-muted-foreground">A barra mostra quantos dos artistas que conheceste nesse ano ainda ouves. Os anos mais recentes aparecem a azul: ainda estão a entrar na tua vida.</p>
             </Section>
 
             <Section id="atividade" title="Atividade ao longo de 24 horas">
