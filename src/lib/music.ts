@@ -238,4 +238,5 @@ export function monthly(list: Scrobble[]) {
 export const fmtDate = (ts: number) => new Date(ts).toLocaleString("pt-PT", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 export const fmtMonth = (ts: number) => { const d = new Date(ts); return `${MESES[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
-export const nf = (n: number) => n.toLocaleString("pt-PT");
+// pt-PT groups thousands with a narrow no-break space that some fonts render invisible; normalize to a regular space.
+export const nf = (n: number) => n.toLocaleString("pt-PT").replace(/[\u202F\u00A0]/g, " ");
