@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Header, Section } from "@/components/Shell";
 import { HourActivity } from "@/components/HourClock";
-import { artistBySlug, countBy, fmtDate, hourBuckets, inRange, isRange, monthly, nf, songCover, SCROBBLES, type Range } from "@/lib/music";
+import { artistBySlug, countBy, fmtDate, hourBuckets, inRange, isRange, monthly, nf, songCover, SCROBBLES, topTen, type Range } from "@/lib/music";
 import { NotFoundPage } from "@/components/NotFoundPage";
 import { genreLabel, tagLabel } from "@/lib/music-labels";
 
@@ -24,6 +24,17 @@ export const Route = createFileRoute("/artist/$slug")({
   notFoundComponent: NotFoundPage,
   errorComponent: () => <NotFoundPage />,
 });
+
+/** Always fill 10 rows: in-range ranking, then all-time favourites, then catalog tracks (0 plays in range). */
+function topTenSongs(ranged: [string, number][], allTime: [string, number][], catalog: string[]): [string, number][] {
+  const out = ranged.slice(0, 10);
+  const seen = new Set(out.map(([t]) => t));
+  for (const t of [...allTime.map(([t]) => t), ...catalog]) {
+    if (out.length >= 10) break;
+    if (!seen.has(t)) { seen.add(t); out.push([t, 0]); }
+  }
+  return out;
+}
 
 /** Always fill 10 rows: in-range ranking, then all-time favourites, then catalog tracks (0 plays in range). */
 function topTenSongs(ranged: [string, number][], allTime: [string, number][], catalog: string[]): [string, number][] {
