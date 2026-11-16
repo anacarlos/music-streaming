@@ -96,7 +96,7 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div className="flex flex-col items-center gap-3">
-        <svg ref={svgRef} viewBox={`0 0 ${S} ${S}`} className="w-full max-w-[280px] cursor-grab touch-none select-none active:cursor-grabbing"
+        <svg ref={svgRef} viewBox={`0 0 ${S} ${S}`} className="w-full max-w-[280px] rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-grab touch-none select-none active:cursor-grabbing"
           role="slider" aria-label="Hora do dia" aria-valuemin={0} aria-valuemax={23} aria-valuenow={hour} tabIndex={0}
           onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowUp") set(hour + 1); if (e.key === "ArrowLeft" || e.key === "ArrowDown") set(hour - 1); }}>
           <circle cx={c} cy={c} r={R + 14} className="fill-card stroke-border" strokeWidth={2} />
@@ -142,7 +142,7 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
             <em className="text-xs not-italic text-primary">{level} · {v} scrobbles</em>
           </div>
           <div className="rounded-2xl border border-border bg-card/60 p-3">
-            <small className="text-xs text-muted-foreground">Variação face à hora anterior</small>
+            <small className="text-xs text-muted-foreground">Vs. hora anterior</small>
             <strong className="block font-display text-2xl">{diff === null ? "—" : `${diff > 0 ? "+" : ""}${diff}`}</strong>
             <em className="text-xs not-italic text-primary">{diff === null ? "Primeira hora" : `${share}% do dia`}</em>
           </div>
