@@ -116,7 +116,7 @@ export const HISTORY_YEARS: number[] = (() => {
 // power, so some names fade after their year and others keep playing until today.
 const ARTIST_YEARS = ARTISTS.map((_, i) => {
   const r = rng(i * 613 + 41);
-  return { discovered: HISTORY_YEARS[i % HISTORY_YEARS.length] ?? HISTORY_YEARS[0] ?? 2019, staying: 0.15 + r() * 0.85 };
+  return { discovered: HISTORY_YEARS[i % HISTORY_YEARS.length] ?? HISTORY_YEARS[0] ?? 2019, staying: 0.05 + Math.pow(r(), 1.6) * 0.85 };
 });
 
 // Deterministic listening history since 2019
@@ -231,5 +231,6 @@ export function monthly(list: Scrobble[]) {
   return out;
 }
 export const fmtDate = (ts: number) => new Date(ts).toLocaleString("pt-PT", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
-export const fmtMonth = (ts: number) => new Date(ts).toLocaleString("pt-PT", { month: "short", year: "numeric", timeZone: "UTC" });
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+export const fmtMonth = (ts: number) => { const d = new Date(ts); return `${MESES[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 export const nf = (n: number) => n.toLocaleString("pt-PT");

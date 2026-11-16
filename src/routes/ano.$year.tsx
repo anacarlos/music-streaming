@@ -99,11 +99,10 @@ function YearPage() {
             ))}
           </ul>
           {d.faded.length === 0 && <p className="text-sm text-muted-foreground">Todos os artistas desse ano ainda tocam contigo.</p>}
+          <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
+            Um artista conta como «ainda nos teus ouvidos» quando tem pelo menos uma reprodução nos últimos 12 meses.
+          </p>
         </Section>
-
-        <p className="mt-6 text-xs text-muted-foreground">
-          Um artista conta como «ainda nos teus ouvidos» quando tem pelo menos uma reprodução nos últimos 12 meses.
-        </p>
       </main>
     </div>
   );
