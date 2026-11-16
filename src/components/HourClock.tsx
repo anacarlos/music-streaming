@@ -14,25 +14,16 @@ const round = (n: number) => Math.round(n * 100) / 100;
 
 /**
  * Interactive two-lap 24h clock (00–12h, 12–24h): drag the hand, use the slider,
- * step or auto-play; the stats and area chart follow the selected UTC hour.
+ * or use the slider; the stats and area chart follow the selected UTC hour.
  */
 export function HourActivity({ buckets }: { buckets: number[] }) {
   const max = Math.max(1, ...buckets);
   const total = buckets.reduce((a, b) => a + b, 0);
   const [hour, setHour] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const hourRef = useRef(0);
   const svgRef = useRef<SVGSVGElement>(null);
   const set = (h: number) => { const v = Math.max(0, Math.min(23, h)); hourRef.current = v; setHour(v); };
 
-  useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => {
-      if (hourRef.current >= 23) { setPlaying(false); return; }
-      set(hourRef.current + 1);
-    }, 650);
-    return () => clearInterval(t);
-  }, [playing]);
 
   // Native listeners: delegated React pointer props did not fire on this SSR subtree.
   useEffect(() => {
@@ -45,7 +36,7 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
       return ((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360; // 0 = top
     };
     const down = (e: PointerEvent) => {
-      drag = true; setPlaying(false);
+      drag = true;
       try { svg.setPointerCapture?.(e.pointerId); } catch { /* ignore */ }
       const a = angle(e);
       const lap = hourRef.current >= 12 ? 1 : 0;
@@ -92,7 +83,6 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
   const full = line(23), active = line(hour);
   const area = `${active} L${px(hour)},${H - B} L${px(0)},${H - B} Z`;
 
-  const btn = "rounded-xl border border-border bg-secondary/60 px-3 py-2 text-xs font-semibold text-foreground hover:bg-secondary";
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div className="flex flex-col items-center gap-3">
@@ -102,7 +92,7 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
           <circle cx={c} cy={c} r={R + 14} className="fill-card stroke-border" strokeWidth={2} />
           {Array.from({ length: 12 }, (_, p) => {
             const a = ((p * 30 - 90) * Math.PI) / 180, q = p % 3 === 0;
-            const n = hour >= 12 ? p + 12 : p;
+            const n = p === 0 ? 12 : p;
             return (
               <g key={p}>
                 <line x1={round(c + Math.cos(a) * (q ? R - 10 : R - 4))} y1={round(c + Math.sin(a) * (q ? R - 10 : R - 4))} x2={round(c + Math.cos(a) * R)} y2={round(c + Math.sin(a) * R)}
@@ -121,18 +111,8 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
           <strong className="block font-display text-4xl">{pad(hour)}:00</strong>
           <span className="text-xs text-muted-foreground">{hour < 12 ? "1.ª volta · 00h–12h" : "2.ª volta · 12h–24h"} · UTC</span>
         </div>
-        <input type="range" min={0} max={23} value={hour} onChange={(e) => { setPlaying(false); set(Number(e.target.value)); }}
+        <input type="range" min={0} max={23} value={hour} onChange={(e) => set(Number(e.target.value))}
           aria-label="Selecionar hora" className="w-full max-w-xs accent-[var(--color-primary)]" />
-        <div className="flex flex-wrap justify-center gap-2">
-          <button type="button" className={btn} onClick={() => { setPlaying(false); set(0); }}>1.ª volta · 00–12h</button>
-          <button type="button" className={btn} onClick={() => { setPlaying(false); set(12); }}>2.ª volta · 12–24h</button>
-        </div>
-        <div className="flex flex-wrap justify-center gap-2">
-          <button type="button" className={btn} onClick={() => { setPlaying(false); set(hour - 1); }}>← Anterior</button>
-          <button type="button" className="rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground"
-            onClick={() => { if (!playing && hourRef.current >= 23) set(0); setPlaying((p) => !p); }}>{playing ? "❚❚ Pausar" : "▶ Reproduzir"}</button>
-          <button type="button" className={btn} onClick={() => { setPlaying(false); set(hour + 1); }}>Seguinte →</button>
-        </div>
       </div>
       <div className="min-w-0">
         <div className="grid grid-cols-2 gap-2">
