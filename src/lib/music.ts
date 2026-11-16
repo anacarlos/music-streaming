@@ -186,7 +186,7 @@ export function yearSummaries(): YearSummary[] {
 }
 
 export type YearArtistStat = { artist: Artist; plays: number; last: number; still: boolean };
-export type YearDetail = { year: number; stats: YearArtistStat[]; still: YearArtistStat[]; faded: YearArtistStat[]; curve: { label: string; pct: number }[] };
+export type YearDetail = { year: number; stats: YearArtistStat[]; still: YearArtistStat[]; faded: YearArtistStat[]; curve: { label: string; pct: number }[]; yearPlays: number; newShare: number };
 export function yearDetail(year: number): YearDetail | null {
   const cutoff = NOW - RECENT_MS;
   const discovered = ARTISTS.filter((a) => ARTIST_FIRST_YEAR.get(a.slug) === year);
@@ -205,7 +205,9 @@ export function yearDetail(year: number): YearDetail | null {
     curve.push({ label: labels[off] ?? "", pct: n / discovered.length });
   }
   if (year < currentYear) curve.push({ label: "hoje", pct: stats.filter((s) => s.still).length / discovered.length });
-  return { year, stats, still: stats.filter((s) => s.still), faded: stats.filter((s) => !s.still), curve };
+  const inYear = SCROBBLES.filter((s) => new Date(s.ts).getUTCFullYear() === year);
+  const newPlays = inYear.filter((s) => ARTIST_FIRST_YEAR.get(s.artist) === year).length;
+  return { year, stats, still: stats.filter((s) => s.still), faded: stats.filter((s) => !s.still), curve, yearPlays: inYear.length, newShare: inYear.length ? newPlays / inYear.length : 0 };
 }
 
 export function inRange(range: Range, list = SCROBBLES) {

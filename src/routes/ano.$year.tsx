@@ -21,6 +21,15 @@ export const Route = createFileRoute("/ano/$year")({
   errorComponent: () => <NotFoundPage />,
 });
 
+function HeroStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-foreground/25 bg-foreground/15 p-4 backdrop-blur">
+      <p className="font-display text-2xl font-bold tabular-nums">{value}</p>
+      <p className="mt-1 text-xs leading-snug text-muted-foreground">{label}</p>
+    </div>
+  );
+}
+
 function YearPage() {
   const { year: yearParam } = Route.useParams();
   const d = yearDetail(Number(yearParam));
@@ -51,6 +60,12 @@ function YearPage() {
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
             Conheceste {d.stats.length} artistas nesse ano e {d.still.length} continuam nos teus ouvidos.
           </p>
+          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <HeroStat label="Artistas que conheceste" value={nf(d.stats.length)} />
+            <HeroStat label="Ainda nos teus ouvidos" value={nf(d.still.length)} />
+            <HeroStat label="Músicas ouvidas nesse ano" value={nf(d.yearPlays)} />
+            <HeroStat label="Do ano foi para caras novas" value={`${Math.round(d.newShare * 100)}%`} />
+          </div>
         </section>
 
         <Section title="Como este ano te acompanhou">
