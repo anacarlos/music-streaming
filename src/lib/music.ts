@@ -116,7 +116,10 @@ export const HISTORY_YEARS: number[] = (() => {
 // power, so some names fade after their year and others keep playing until today.
 const ARTIST_YEARS = ARTISTS.map((_, i) => {
   const r = rng(i * 613 + 41);
-  return { discovered: HISTORY_YEARS[i % HISTORY_YEARS.length] ?? HISTORY_YEARS[0] ?? 2019, staying: 0.05 + Math.pow(r(), 1.6) * 0.85 };
+  // The first artist of each year group is an anchor who always keeps playing,
+  // so every year retains someone; the rest fade at random rates.
+  const anchor = Math.floor(i / HISTORY_YEARS.length) === 0;
+  return { discovered: HISTORY_YEARS[i % HISTORY_YEARS.length] ?? HISTORY_YEARS[0] ?? 2019, staying: anchor ? 0.8 + r() * 0.15 : 0.05 + Math.pow(r(), 1.6) * 0.8 };
 });
 
 // Deterministic listening history since 2019
