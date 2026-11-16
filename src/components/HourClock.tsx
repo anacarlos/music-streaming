@@ -35,7 +35,7 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
       return (Math.atan2(y, x) * 180) / Math.PI;
     };
     const down = (e: PointerEvent) => {
-      svg.setPointerCapture?.(e.pointerId);
+      try { svg.setPointerCapture?.(e.pointerId); } catch { /* no active pointer with this id */ }
       drag = { startAngle: pointerAngle(e), startRotation: rotationRef.current, moved: false };
     };
     const move = (e: PointerEvent) => {
@@ -54,14 +54,14 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
     };
     const cancel = () => { drag = null; };
     svg.addEventListener("pointerdown", down);
-    svg.addEventListener("pointermove", move);
-    svg.addEventListener("pointerup", up);
-    svg.addEventListener("pointercancel", cancel);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
     return () => {
       svg.removeEventListener("pointerdown", down);
-      svg.removeEventListener("pointermove", move);
-      svg.removeEventListener("pointerup", up);
-      svg.removeEventListener("pointercancel", cancel);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
     };
   }, [size, c]);
 
