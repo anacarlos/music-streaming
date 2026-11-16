@@ -105,34 +105,105 @@ export function dashboardSongs(list: Scrobble[]) {
 
 const HOUR = 3600_000;
 export const NOW = Math.floor(Date.now() / (24 * HOUR)) * 24 * HOUR + 23 * HOUR;
+const HISTORY_START = Date.UTC(2019, 0, 1);
+export const HISTORY_YEARS: number[] = (() => {
+  const first = new Date(HISTORY_START).getUTCFullYear();
+  const last = new Date(NOW).getUTCFullYear();
+  return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+})();
 
-// Deterministic listening history over the last 365 days
+// Each artist has a discovery year (balanced across the catalog) and a staying
+// power, so some names fade after their year and others keep playing until today.
+const ARTIST_YEARS = ARTISTS.map((_, i) => {
+  const r = rng(i * 613 + 41);
+  return { discovered: HISTORY_YEARS[i % HISTORY_YEARS.length] ?? HISTORY_YEARS[0] ?? 2019, staying: 0.15 + r() * 0.85 };
+});
+
+// Deterministic listening history since 2019
 export const SCROBBLES: Scrobble[] = (() => {
   const r = rng(424242);
   const out: Scrobble[] = [];
   const weights = ARTISTS.map((_, i) => 1 / Math.pow(i + 1, 0.8));
-  const total = weights.reduce((s, w) => s + w, 0);
   const hourW = [2,1,1,0,0,0,1,3,5,5,4,4,6,5,4,4,5,6,7,8,9,9,7,4];
   const hourTotal = hourW.reduce((s, w) => s + w, 0);
-  for (let d = 0; d < 365; d++) {
-    const n = 20 + Math.floor(r() * 30);
+  for (let day = HISTORY_START; day < NOW; day += 24 * HOUR) {
+    const year = new Date(day).getUTCFullYear();
+    const active = ARTISTS.map((_, i) => {
+      const m = ARTIST_YEARS[i];
+      if (!m || year < m.discovered) return 0;
+      return (weights[i] ?? 0) * Math.pow(m.staying, year - m.discovered);
+    });
+    const activeTotal = active.reduce((s, w) => s + w, 0);
+    if (activeTotal <= 0) continue;
+    const n = 8 + Math.floor(r() * 14);
     for (let k = 0; k < n; k++) {
-      let x = r() * total, ai = 0;
-      while (x > (weights[ai] ?? 0) && ai < weights.length - 1) { x -= (weights[ai] ?? 0); ai++; }
+      let x = r() * activeTotal, ai = 0;
+      while (x > (active[ai] ?? 0) && ai < active.length - 1) { x -= (active[ai] ?? 0); ai++; }
       const a = ARTISTS[ai];
-      if (!a) continue;
+      if (!a || !(active[ai] ?? 0)) continue;
       const al = a.albums[Math.floor(Math.pow(r(), 1.5) * a.albums.length)];
       if (!al) continue;
       const track = al.tracks[Math.floor(Math.pow(r(), 2) * al.tracks.length)];
       if (!track) continue;
       let y = r() * hourTotal, h = 0;
       while (y > (hourW[h] ?? 0) && h < 23) { y -= (hourW[h] ?? 0); h++; }
-      const ts = NOW - d * 24 * HOUR - (23 - h) * HOUR - Math.floor(r() * HOUR);
-      out.push({ artist: a.slug, album: al.title, track, ts });
+      out.push({ artist: a.slug, album: al.title, track, ts: day + h * HOUR + Math.floor(r() * HOUR) });
     }
   }
   return out.sort((p, q) => q.ts - p.ts);
 })();
+
+// Year retention: each artist belongs to the year of their first scrobble;
+// "ainda nos teus ouvidos" means at least one play in the last 12 months.
+const RECENT_MS = 365 * 24 * HOUR;
+const ARTIST_FIRST_YEAR = (() => {
+  const m = new Map<string, number>();
+  for (let i = SCROBBLES.length - 1; i >= 0; i--) {
+    const s = SCROBBLES[i];
+    if (s && !m.has(s.artist)) m.set(s.artist, new Date(s.ts).getUTCFullYear());
+  }
+  return m;
+})();
+
+export type YearSummary = { year: number; discovered: number; still: number; recent: boolean; top: { slug: string; plays: number }[] };
+export function yearSummaries(): YearSummary[] {
+  const cutoff = NOW - RECENT_MS;
+  const currentYear = new Date(NOW).getUTCFullYear();
+  return HISTORY_YEARS.map((year) => {
+    const discovered = ARTISTS.filter((a) => ARTIST_FIRST_YEAR.get(a.slug) === year);
+    const plays = countBy(SCROBBLES.filter((s) => ARTIST_FIRST_YEAR.get(s.artist) === year), (s) => s.artist);
+    return {
+      year,
+      discovered: discovered.length,
+      still: discovered.filter((a) => SCROBBLES.some((s) => s.artist === a.slug && s.ts > cutoff)).length,
+      recent: year >= currentYear - 1,
+      top: plays.slice(0, 4).map(([slug, p]) => ({ slug, plays: p })),
+    };
+  }).filter((y) => y.discovered > 0);
+}
+
+export type YearArtistStat = { artist: Artist; plays: number; last: number; still: boolean };
+export type YearDetail = { year: number; stats: YearArtistStat[]; still: YearArtistStat[]; faded: YearArtistStat[]; curve: { label: string; pct: number }[] };
+export function yearDetail(year: number): YearDetail | null {
+  const cutoff = NOW - RECENT_MS;
+  const discovered = ARTISTS.filter((a) => ARTIST_FIRST_YEAR.get(a.slug) === year);
+  if (discovered.length === 0) return null;
+  const stats = discovered.map((artist) => {
+    const plays = SCROBBLES.filter((s) => s.artist === artist.slug);
+    const last = plays[0]?.ts ?? 0;
+    return { artist, plays: plays.length, last, still: last > cutoff };
+  }).sort((x, y) => y.plays - x.plays);
+  const currentYear = new Date(NOW).getUTCFullYear();
+  const labels = ["no próprio ano", "um ano depois", "dois anos depois"];
+  const curve: { label: string; pct: number }[] = [];
+  for (let off = 0; off < 3 && year + off <= currentYear; off++) {
+    const y = year + off;
+    const n = discovered.filter((a) => SCROBBLES.some((s) => s.artist === a.slug && new Date(s.ts).getUTCFullYear() === y)).length;
+    curve.push({ label: labels[off] ?? "", pct: n / discovered.length });
+  }
+  if (year < currentYear) curve.push({ label: "hoje", pct: stats.filter((s) => s.still).length / discovered.length });
+  return { year, stats, still: stats.filter((s) => s.still), faded: stats.filter((s) => !s.still), curve };
+}
 
 export function inRange(range: Range, list = SCROBBLES) {
   const hours = (RANGES.find((r) => r.value === range)?.hours ?? 720);
@@ -160,4 +231,5 @@ export function monthly(list: Scrobble[]) {
   return out;
 }
 export const fmtDate = (ts: number) => new Date(ts).toLocaleString("pt-PT", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+export const fmtMonth = (ts: number) => new Date(ts).toLocaleString("pt-PT", { month: "short", year: "numeric", timeZone: "UTC" });
 export const nf = (n: number) => n.toLocaleString("pt-PT");
