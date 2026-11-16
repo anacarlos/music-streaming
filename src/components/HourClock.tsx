@@ -27,6 +27,7 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
+    svg.dataset.clockReady = "1";
     let drag: { startAngle: number; startRotation: number; moved: boolean } | null = null;
     const pointerAngle = (e: PointerEvent) => {
       const rect = svg.getBoundingClientRect();
