@@ -29,4 +29,4 @@
 - [x] Extend listening history to multiple years with per-artist discovery years.
 - [x] Add "O que ficou de cada ano" block on the dashboard with year cards.
 - [x] Add /ano/$year page with retention curve, still-playing and faded artists.
-- [ ] Verify year pages, navigation and layout at desktop, tablet and phone widths.
+- [x] Verify year pages, navigation and layout at desktop, tablet and phone widths.
