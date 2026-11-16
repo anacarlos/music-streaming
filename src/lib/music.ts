@@ -103,6 +103,26 @@ export function dashboardSongs(list: Scrobble[]) {
   }).slice(0, 10);
 }
 
+/** Always fill 10 rows: in-range ranking, then all-time favourites, then catalog tracks (0 plays in range). */
+export function topTen<T extends string>(ranged: [T, number][], allTime: [T, number][], catalog: T[]): [T, number][] {
+  const out = ranged.slice(0, 10);
+  const seen = new Set<T>(out.map(([t]) => t));
+  for (const t of [...allTime.map(([t]) => t), ...catalog]) {
+    if (out.length >= 10) break;
+    if (!seen.has(t)) { seen.add(t); out.push([t, 0]); }
+  }
+  return out;
+}
+
+const ALL_SONG_KEYS = ARTISTS.flatMap((a) => a.albums.flatMap((al) => al.tracks.map((t) => `${a.slug}|${t}`)));
+let allTimeDashboardSongs: [string, number][] | null = null;
+
+/** Dashboard song chart: filled the same way as the artist pages, so it always shows 10 rows. */
+export function dashboardSongRows(list: Scrobble[]): [string, number][] {
+  allTimeDashboardSongs ??= dashboardSongs(SCROBBLES);
+  return topTen(dashboardSongs(list), allTimeDashboardSongs, ALL_SONG_KEYS);
+}
+
 const HOUR = 3600_000;
 export const NOW = Math.floor(Date.now() / (24 * HOUR)) * 24 * HOUR + 23 * HOUR;
 const HISTORY_START = Date.UTC(2019, 0, 1);

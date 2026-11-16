@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Header, RangeFilter, Section, SideNav } from "@/components/Shell";
 import { HourActivity } from "@/components/HourClock";
-import { ARTISTS, artistBySlug, albumCover, dashboardSongs, songCover, countBy, hourBuckets, inRange, isRange, nf, yearSummaries, HISTORY_YEARS, type Range } from "@/lib/music";
+import { ARTISTS, artistBySlug, albumCover, dashboardSongRows, songCover, countBy, hourBuckets, inRange, isRange, nf, yearSummaries, HISTORY_YEARS, type Range } from "@/lib/music";
 import { genreLabel } from "@/lib/music-labels";
 
 export const Route = createFileRoute("/")({
@@ -28,7 +28,7 @@ function Dashboard() {
     const artists = countBy(list, (s) => s.artist);
     return {
       artists,
-      songs: dashboardSongs(list),
+      songs: dashboardSongRows(list),
       albums: countBy(list, (s) => `${s.artist}|${s.album}`).slice(0, 8),
       hours: hourBuckets(list),
       genres: countBy(list, (s) => artistBySlug(s.artist)?.genre ?? "Desconhecido"),

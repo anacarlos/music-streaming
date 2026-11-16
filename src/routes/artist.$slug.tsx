@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Header, Section } from "@/components/Shell";
 import { HourActivity } from "@/components/HourClock";
-import { artistBySlug, countBy, fmtDate, hourBuckets, inRange, isRange, monthly, nf, songCover, SCROBBLES, type Range } from "@/lib/music";
+import { artistBySlug, countBy, fmtDate, hourBuckets, inRange, isRange, monthly, nf, songCover, SCROBBLES, topTen, type Range } from "@/lib/music";
 import { NotFoundPage } from "@/components/NotFoundPage";
 import { genreLabel, tagLabel } from "@/lib/music-labels";
 
@@ -25,17 +25,6 @@ export const Route = createFileRoute("/artist/$slug")({
   errorComponent: () => <NotFoundPage />,
 });
 
-/** Always fill 10 rows: in-range ranking, then all-time favourites, then catalog tracks (0 plays in range). */
-function topTenSongs(ranged: [string, number][], allTime: [string, number][], catalog: string[]): [string, number][] {
-  const out = ranged.slice(0, 10);
-  const seen = new Set(out.map(([t]) => t));
-  for (const t of [...allTime.map(([t]) => t), ...catalog]) {
-    if (out.length >= 10) break;
-    if (!seen.has(t)) { seen.add(t); out.push([t, 0]); }
-  }
-  return out;
-}
-
 function ArtistPage() {
   const { slug } = Route.useParams();
   const { range = "30d" } = Route.useSearch();
@@ -49,7 +38,7 @@ function ArtistPage() {
       list, pct: all.length ? (list.length / all.length) * 100 : 0,
       first: allTime[allTime.length - 1]?.ts, last: allTime[0]?.ts,
       favs: a?.favs.length ?? 0,
-      songs: topTenSongs(countBy(list, (s) => s.track), countBy(allTime, (s) => s.track), a?.albums.flatMap((al) => al.tracks) ?? []),
+      songs: topTen(countBy(list, (s) => s.track), countBy(allTime, (s) => s.track), a?.albums.flatMap((al) => al.tracks) ?? []),
       albums: (a?.albums ?? []).map((al) => ({ ...al, heard: new Set(list.filter((s) => s.album === al.title).map((s) => s.track)).size, plays: byAlbum.find(([t]) => t === al.title)?.[1] ?? 0 })).sort((x, y) => y.plays - x.plays),
       months: monthly(allTime),
       hours: hourBuckets(list),
