@@ -3,7 +3,7 @@ import { PlayCircle } from "lucide-react";
 import { useMemo } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Header, Section } from "@/components/Shell";
-import { HourBars, HourClock } from "@/components/HourClock";
+import { HourActivity } from "@/components/HourClock";
 import { artistBySlug, countBy, fmtDate, hourBuckets, inRange, isRange, monthly, nf, songCover, SCROBBLES, type Range } from "@/lib/music";
 import { NotFoundPage } from "@/components/NotFoundPage";
 import { genreLabel, tagLabel } from "@/lib/music-labels";
@@ -133,9 +133,7 @@ function ArtistPage() {
             </Section>
 
             <Section title="Relógio" aside={<span className="text-xs text-muted-foreground">24 intervalos horários · UTC</span>}>
-              <div className="grid items-center gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
-                <HourClock buckets={d.hours} /><HourBars buckets={d.hours} />
-              </div>
+              <HourActivity buckets={d.hours} />
             </Section>
 
             <Section title="Rádio do artista">

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Header, RangeFilter, Section, SideNav } from "@/components/Shell";
-import { HourBars, HourClock } from "@/components/HourClock";
+import { HourActivity } from "@/components/HourClock";
 import { ARTISTS, artistBySlug, albumCover, dashboardSongs, songCover, countBy, hourBuckets, inRange, isRange, nf, yearSummaries, HISTORY_YEARS, type Range } from "@/lib/music";
 import { genreLabel } from "@/lib/music-labels";
 
@@ -195,10 +195,7 @@ function Dashboard() {
             </Section>
 
             <Section id="atividade" title="Atividade ao longo de 24 horas">
-              <div className="grid items-center gap-8 sm:grid-cols-[260px_1fr]">
-                <HourClock buckets={d.hours} />
-                <HourBars buckets={d.hours} />
-              </div>
+              <HourActivity buckets={d.hours} />
             </Section>
 
             <Section id="generos" title="Musical Genres">
