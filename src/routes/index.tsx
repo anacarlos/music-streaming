@@ -105,7 +105,7 @@ function Dashboard() {
               {d.songs.length === 0 && <Empty />}
             </Section>
 
-            <Section id="albums" title="Top 8 Álbuns">
+            <Section id="albums" title="Top 8 Álbuns" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r }, replace: true, resetScroll: false })} />}>
               <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {d.albums.map(([k, n]) => {
                   const [slug, album] = k.split("|") as [string, string];
@@ -125,7 +125,7 @@ function Dashboard() {
               {d.albums.length === 0 && <Empty />}
             </Section>
 
-            <Section id="artistas" title="Top 20 Artistas">
+            <Section id="artistas" title="Top 20 Artistas" aside={<RangeFilter value={range} onChange={(r) => navigate({ search: { range: r }, replace: true, resetScroll: false })} />}>
               <ol className="space-y-2">
                 {d.artists.slice(0, 20).map(([slug, n], i) => {
                   const a = artistBySlug(slug);
