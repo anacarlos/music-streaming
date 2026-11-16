@@ -13,7 +13,7 @@ const DESCRIPTIONS = [
 const round = (n: number) => Math.round(n * 100) / 100;
 
 /**
- * Interactive two-lap 24h clock (00–12h, 12–24h): drag the hand, use the slider,
+ * Interactive 24-hour dial (0–23, one lap = one day): drag the hand, use the slider,
  * or use the slider; the stats and area chart follow the selected UTC hour.
  */
 export function HourActivity({ buckets }: { buckets: number[] }) {
@@ -29,27 +29,19 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
-    let drag = false, last = 0, cont = 0;
+    let drag = false;
     const angle = (e: PointerEvent) => {
       const r = svg.getBoundingClientRect();
       const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
       return ((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360; // 0 = top
     };
+    const pick = (e: PointerEvent) => set(Math.round(angle(e) / 15) % 24);
     const down = (e: PointerEvent) => {
       drag = true;
       try { svg.setPointerCapture?.(e.pointerId); } catch { /* ignore */ }
-      const a = angle(e);
-      const lap = hourRef.current >= 12 ? 1 : 0;
-      cont = lap * 360 + a; last = a;
-      set(Math.round(cont / 30) % 24);
+      pick(e);
     };
-    const move = (e: PointerEvent) => {
-      if (!drag) return;
-      const a = angle(e);
-      let d = a - last; if (d > 180) d -= 360; if (d < -180) d += 360;
-      last = a; cont = Math.max(0, Math.min(690, cont + d));
-      set(Math.round(cont / 30));
-    };
+    const move = (e: PointerEvent) => { if (drag) pick(e); };
     const up = () => { drag = false; };
     svg.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
@@ -72,7 +64,7 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
 
   // Clock geometry
   const S = 300, c = S / 2, R = 120;
-  const handA = (((hour % 12) * 30 - 90) * Math.PI) / 180;
+  const handA = ((hour * 15 - 90) * Math.PI) / 180;
   const hx = round(c + Math.cos(handA) * (R - 22)), hy = round(c + Math.sin(handA) * (R - 22));
 
   // Chart geometry
@@ -90,15 +82,15 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
           role="slider" aria-label="Hora do dia" aria-valuemin={0} aria-valuemax={23} aria-valuenow={hour} tabIndex={0}
           onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowUp") set(hour + 1); if (e.key === "ArrowLeft" || e.key === "ArrowDown") set(hour - 1); }}>
           <circle cx={c} cy={c} r={R + 14} className="fill-card stroke-border" strokeWidth={2} />
-          {Array.from({ length: 12 }, (_, p) => {
-            const a = ((p * 30 - 90) * Math.PI) / 180, q = p % 3 === 0;
-            const n = p === 0 ? 12 : p;
+          {Array.from({ length: 24 }, (_, p) => {
+            const a = ((p * 15 - 90) * Math.PI) / 180, q = p % 6 === 0;
+            const n = p;
             return (
               <g key={p}>
                 <line x1={round(c + Math.cos(a) * (q ? R - 10 : R - 4))} y1={round(c + Math.sin(a) * (q ? R - 10 : R - 4))} x2={round(c + Math.cos(a) * R)} y2={round(c + Math.sin(a) * R)}
                   strokeWidth={q ? 3.5 : 1.5} strokeLinecap="round" className={q ? "stroke-foreground" : "stroke-muted-foreground"} />
                 <text x={round(c + Math.cos(a) * (R - 26))} y={round(c + Math.sin(a) * (R - 26))} textAnchor="middle" dominantBaseline="middle"
-                  className={q ? "fill-foreground text-[15px] font-bold" : "fill-muted-foreground text-[11px]"}>{n}</text>
+                  className={q ? "fill-foreground text-[14px] font-bold" : "fill-muted-foreground text-[10px]"}>{n}</text>
               </g>
             );
           })}
@@ -109,7 +101,7 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
         </svg>
         <div className="text-center">
           <strong className="block font-display text-4xl">{pad(hour)}:00</strong>
-          <span className="text-xs text-muted-foreground">{hour < 12 ? "1.ª volta · 00h–12h" : "2.ª volta · 12h–24h"} · UTC</span>
+          <span className="text-xs text-muted-foreground">UTC</span>
         </div>
         <input type="range" min={0} max={23} value={hour} onChange={(e) => set(Number(e.target.value))}
           aria-label="Selecionar hora" className="w-full max-w-xs accent-[var(--color-primary)]" />
