@@ -75,7 +75,7 @@ export function HourActivity({ buckets }: { buckets: number[] }) {
   const v = buckets[hour] ?? 0;
   const intensity = Math.round((v / max) * 100);
   const level = intensity >= 75 ? "Alta" : intensity >= 40 ? "Moderada" : "Baixa";
-  const prev = hour > 0 ? buckets[hour - 1] : null;
+  const prev = hour > 0 ? (buckets[hour - 1] ?? 0) : null;
   const diff = prev === null ? null : v - prev;
   const share = total ? Math.round((v / total) * 1000) / 10 : 0;
 
