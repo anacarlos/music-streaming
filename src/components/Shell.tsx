@@ -1,5 +1,5 @@
-import { useNavigate } from "@tanstack/react-router";
-import { AudioLines, CalendarDays, Clock, Disc3, ListMusic, Sparkles, Tags, Users } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { AudioLines, CalendarDays, Clock, Disc3, Home, ListMusic, Sparkles, Tags, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
@@ -19,7 +19,10 @@ export function Section({ title, children, aside, id }: { title: string; childre
 export function Header() {
   return (
     <header className="sticky top-0 z-10 mx-auto flex max-w-5xl justify-end px-4 pt-4">
-      <div className="w-fit rounded-lg border border-border bg-card/90 px-2 py-1.5 backdrop-blur">
+      <div className="flex w-fit items-center gap-1 rounded-lg border border-border bg-card/90 px-2 py-1.5 backdrop-blur">
+        <Link to="/" search={{}} aria-label="Voltar ao painel" className="rounded-md p-1.5 transition-colors hover:bg-secondary hover:text-primary">
+          <Home aria-hidden="true" className="size-4" />
+        </Link>
         <ThemeSwitch />
       </div>
     </header>
