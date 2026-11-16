@@ -37,6 +37,9 @@ function Dashboard() {
   const maxGenre = d.genres[0]?.[1] ?? 1;
   const heroArtists = d.artists.slice(0, 4).map(([slug]) => artistBySlug(slug));
   const years = useMemo(() => yearSummaries(), []);
+  // The year that stuck the most: highest retention among years already settled (not the recent ones still arriving).
+  const featured = years.filter((y) => !y.recent).sort((a, b) => b.still / b.discovered - a.still / a.discovered)[0];
+  const restYears = years.filter((y) => y !== featured);
 
   return (
     <div className="min-h-screen">
@@ -149,8 +152,26 @@ function Dashboard() {
               <p className="mb-5 max-w-prose text-sm leading-relaxed text-muted-foreground">
                 Cada ano apresentou-te gente nova. Alguns ainda tocam hoje, outros ficaram num tempo. Toca num ano para rever quem te acompanhou.
               </p>
+              {featured && (
+                <Link to="/ano/$year" params={{ year: String(featured.year) }} className="group mb-3 flex flex-col gap-4 rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase tracking-widest text-primary">O ano que mais ficou contigo</p>
+                    <p className="mt-1 font-display text-3xl font-bold">{featured.year}</p>
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+                      Conheceste {featured.discovered} artistas nesse ano. {featured.still} continuam a tocar contigo.
+                    </p>
+                    <p className="mt-2 text-xs leading-snug text-muted-foreground">{featured.top.map((t) => artistBySlug(t.slug)?.name).filter(Boolean).join(" · ")}</p>
+                  </div>
+                  <div className="flex shrink-0 -space-x-3">
+                    {featured.top.map((t) => {
+                      const a = artistBySlug(t.slug);
+                      return a && <img key={t.slug} src={a.portrait} alt={a.name} loading="lazy" className="h-14 w-14 rounded-full border-2 border-card object-cover transition-transform group-hover:scale-105" />;
+                    })}
+                  </div>
+                </Link>
+              )}
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {years.map((y) => {
+                {restYears.map((y) => {
                   const pct = y.discovered ? Math.round((y.still / y.discovered) * 100) : 0;
                   return (
                     <Link key={y.year} to="/ano/$year" params={{ year: String(y.year) }} className="group rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary">
