@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnoYearRouteImport } from './routes/ano.$year'
 import { Route as ArtistSlugRouteImport } from './routes/artist.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnoYearRoute = AnoYearRouteImport.update({
+  id: '/ano/$year',
+  path: '/ano/$year',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArtistSlugRoute = ArtistSlugRouteImport.update({
@@ -25,27 +31,31 @@ const ArtistSlugRoute = ArtistSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ano/$year': typeof AnoYearRoute
   '/artist/$slug': typeof ArtistSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ano/$year': typeof AnoYearRoute
   '/artist/$slug': typeof ArtistSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ano/$year': typeof AnoYearRoute
   '/artist/$slug': typeof ArtistSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/artist/$slug'
+  fullPaths: '/' | '/ano/$year' | '/artist/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/artist/$slug'
-  id: '__root__' | '/' | '/artist/$slug'
+  to: '/' | '/ano/$year' | '/artist/$slug'
+  id: '__root__' | '/' | '/ano/$year' | '/artist/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnoYearRoute: typeof AnoYearRoute
   ArtistSlugRoute: typeof ArtistSlugRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ano/$year': {
+      id: '/ano/$year'
+      path: '/ano/$year'
+      fullPath: '/ano/$year'
+      preLoaderRoute: typeof AnoYearRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/artist/$slug': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnoYearRoute: AnoYearRoute,
   ArtistSlugRoute: ArtistSlugRoute,
 }
 export const routeTree = rootRouteImport

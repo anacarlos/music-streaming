@@ -24,3 +24,9 @@
 - [x] Add a left navigation column with section links and a gradient hero card.
 - [x] Show top songs as a table with album and scrobble columns; albums as cover cards.
 - [x] Verify navigation, filtering and layout at desktop, tablet and phone widths.
+
+# Year retention feature
+- [x] Extend listening history to multiple years with per-artist discovery years.
+- [x] Add "O que ficou de cada ano" block on the dashboard with year cards.
+- [x] Add /ano/$year page with retention curve, still-playing and faded artists.
+- [ ] Verify year pages, navigation and layout at desktop, tablet and phone widths.

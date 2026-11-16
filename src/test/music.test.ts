@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ARTISTS, dashboardSongs, inRange, songCover, type Scrobble } from "@/lib/music";
+import { ARTISTS, dashboardSongs, inRange, songCover, yearDetail, yearSummaries, type Scrobble } from "@/lib/music";
 
 describe("Music catalog", () => {
   it("provides a portrait and album artwork for every artist and song", () => {
@@ -36,5 +36,31 @@ describe("Music catalog", () => {
     expect(songs.filter(([key]) => key.startsWith("radiohead|")).length).toBe(2);
     expect(songs.some(([key]) => key.startsWith("mitski|"))).toBe(true);
     expect(dashboardSongs(inRange("30d"))).toHaveLength(10);
+  });
+});
+
+describe("Year retention", () => {
+  it("splits every artist into exactly one discovery year", () => {
+    const summaries = yearSummaries();
+    expect(summaries.length).toBeGreaterThanOrEqual(2);
+    expect(summaries.reduce((s, y) => s + y.discovered, 0)).toBe(ARTISTS.length);
+    for (const y of summaries) {
+      expect(y.still).toBeLessThanOrEqual(y.discovered);
+      expect(y.top.length).toBeGreaterThan(0);
+    }
+  });
+  it("details a year with a retention curve and still/faded lists", () => {
+    const first = yearSummaries()[0];
+    expect(first).toBeDefined();
+    const d = yearDetail(first!.year);
+    expect(d).toBeTruthy();
+    expect(d!.stats.length).toBe(first!.discovered);
+    expect(d!.still.length + d!.faded.length).toBe(first!.discovered);
+    expect(d!.curve[d!.curve.length - 1]?.label).toBe("hoje");
+    for (const c of d!.curve) {
+      expect(c.pct).toBeGreaterThan(0);
+      expect(c.pct).toBeLessThanOrEqual(1);
+    }
+    expect(yearDetail(1900)).toBeNull();
   });
 });
