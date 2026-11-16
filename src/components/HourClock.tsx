@@ -36,6 +36,7 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
       return (Math.atan2(y, x) * 180) / Math.PI;
     };
     const down = (e: PointerEvent) => {
+      svg.dataset.lastDown = `${e.clientX},${e.clientY}`;
       try { svg.setPointerCapture?.(e.pointerId); } catch { /* no active pointer with this id */ }
       drag = { startAngle: pointerAngle(e), startRotation: rotationRef.current, moved: false };
     };
@@ -47,6 +48,7 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
       setRotation(rotationRef.current);
     };
     const up = (e: PointerEvent) => {
+      svg.dataset.lastUp = drag ? (drag.moved ? "moved" : "click") : "nodrag";
       const d = drag;
       drag = null;
       if (!d || d.moved) return;
