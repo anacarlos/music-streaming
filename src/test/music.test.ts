@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ARTISTS, dashboardSongs, inRange, songCover, yearDetail, yearSummaries, type Scrobble } from "@/lib/music";
+import { ARTISTS, dashboardSongRows, dashboardSongs, inRange, songCover, yearDetail, yearSummaries, type Scrobble } from "@/lib/music";
 
 describe("Music catalog", () => {
   it("provides a portrait and album artwork for every artist and song", () => {
@@ -36,6 +36,28 @@ describe("Music catalog", () => {
     expect(songs.filter(([key]) => key.startsWith("radiohead|")).length).toBe(2);
     expect(songs.some(([key]) => key.startsWith("mitski|"))).toBe(true);
     expect(dashboardSongs(inRange("30d"))).toHaveLength(10);
+  });
+  it("fills the dashboard song chart to 10 rows like the artist pages", () => {
+    const list: Scrobble[] = [
+      { artist: "mitski", album: "Be the Cowboy", track: "Nobody", ts: 0 },
+      { artist: "mitski", album: "Be the Cowboy", track: "Nobody", ts: 0 },
+      { artist: "sza", album: "Ctrl", track: "The Weekends", ts: 0 },
+    ];
+    const rows = dashboardSongRows(list);
+    expect(rows).toHaveLength(10);
+    expect(rows.slice(0, 2)).toEqual([["mitski|Nobody", 2], ["sza|The Weekends", 1]]);
+    for (const [key, plays] of rows.slice(2)) {
+      const [slug, track] = key.split("|");
+      expect(ARTISTS.find((a) => a.slug === slug)?.albums.some((al) => al.tracks.includes(track!))).toBe(true);
+      expect(plays).toBe(0);
+    }
+  });
+  it("shows 10 dashboard songs for every time range", () => {
+    for (const range of ["24h", "7d", "14d", "30d"] as const) {
+      const rows = dashboardSongRows(inRange(range));
+      expect(rows).toHaveLength(10);
+      expect(new Set(rows.map(([key]) => key)).size).toBe(10);
+    }
   });
 });
 

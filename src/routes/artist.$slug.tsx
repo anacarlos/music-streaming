@@ -38,7 +38,7 @@ function ArtistPage() {
       list, pct: all.length ? (list.length / all.length) * 100 : 0,
       first: allTime[allTime.length - 1]?.ts, last: allTime[0]?.ts,
       favs: a?.favs.length ?? 0,
-      songs: topTenSongs(countBy(list, (s) => s.track), countBy(allTime, (s) => s.track), a?.albums.flatMap((al) => al.tracks) ?? []),
+      songs: topTen(countBy(list, (s) => s.track), countBy(allTime, (s) => s.track), a?.albums.flatMap((al) => al.tracks) ?? []),
       albums: (a?.albums ?? []).map((al) => ({ ...al, heard: new Set(list.filter((s) => s.album === al.title).map((s) => s.track)).size, plays: byAlbum.find(([t]) => t === al.title)?.[1] ?? 0 })).sort((x, y) => y.plays - x.plays),
       months: monthly(allTime),
       hours: hourBuckets(list),
