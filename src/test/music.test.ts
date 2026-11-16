@@ -61,6 +61,9 @@ describe("Year retention", () => {
       expect(c.pct).toBeGreaterThan(0);
       expect(c.pct).toBeLessThanOrEqual(1);
     }
+    expect(d!.yearPlays).toBeGreaterThan(0);
+    expect(d!.newShare).toBeGreaterThan(0);
+    expect(d!.newShare).toBeLessThanOrEqual(1);
     expect(yearDetail(1900)).toBeNull();
   });
 });
