@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
@@ -12,7 +12,7 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
   const c = size / 2, inner = size * 0.22, outer = size * 0.46;
   const [rotation, setRotation] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
-  const drag = useRef<{ startAngle: number; startRotation: number; moved: boolean } | null>(null);
+  const rotationRef = useRef(0);
   const svgRef = useRef<SVGSVGElement>(null);
 
   // Round coordinates: server and browser trig differ by 1 ulp, and a mismatched
@@ -23,32 +23,47 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
     return [round(c + Math.cos(a) * rad), round(c + Math.sin(a) * rad)] as const;
   };
 
-  const pointerAngle = (e: ReactPointerEvent) => {
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return 0;
-    const x = ((e.clientX - rect.left) / rect.width) * size - c;
-    const y = ((e.clientY - rect.top) / rect.height) * size - c;
-    return (Math.atan2(y, x) * 180) / Math.PI;
-  };
-
-  const onDown = (e: ReactPointerEvent) => {
-    svgRef.current?.setPointerCapture?.(e.pointerId);
-    drag.current = { startAngle: pointerAngle(e), startRotation: rotation, moved: false };
-  };
-  const onMove = (e: ReactPointerEvent) => {
-    const d = drag.current;
-    if (!d) return;
-    const delta = pointerAngle(e) - d.startAngle;
-    if (Math.abs(delta) > 3) d.moved = true;
-    setRotation(d.startRotation + delta);
-  };
-  const onUp = (e: ReactPointerEvent) => {
-    const d = drag.current;
-    drag.current = null;
-    if (!d || d.moved) return;
-    // Plain click: pick the nearest hour from the pointer angle, undoing the dial rotation.
-    setSelected(mod(Math.round((pointerAngle(e) + 90 - rotation) / 15), 24));
-  };
+  // Native listeners: delegated React pointer props do not fire on this SSR subtree.
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    let drag: { startAngle: number; startRotation: number; moved: boolean } | null = null;
+    const pointerAngle = (e: PointerEvent) => {
+      const rect = svg.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * size - c;
+      const y = ((e.clientY - rect.top) / rect.height) * size - c;
+      return (Math.atan2(y, x) * 180) / Math.PI;
+    };
+    const down = (e: PointerEvent) => {
+      svg.setPointerCapture?.(e.pointerId);
+      drag = { startAngle: pointerAngle(e), startRotation: rotationRef.current, moved: false };
+    };
+    const move = (e: PointerEvent) => {
+      if (!drag) return;
+      const delta = pointerAngle(e) - drag.startAngle;
+      if (Math.abs(delta) > 3) drag.moved = true;
+      rotationRef.current = drag.startRotation + delta;
+      setRotation(rotationRef.current);
+    };
+    const up = (e: PointerEvent) => {
+      const d = drag;
+      drag = null;
+      if (!d || d.moved) return;
+      // Plain click: pick the nearest hour from the pointer angle, undoing the dial rotation.
+      setSelected(mod(Math.round((pointerAngle(e) + 90 - rotationRef.current) / 15), 24));
+    };
+    const cancel = () => { drag = null; };
+    svg.addEventListener("pointerdown", down);
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerup", up);
+    svg.addEventListener("pointercancel", cancel);
+    return () => {
+      svg.removeEventListener("pointerdown", down);
+      svg.removeEventListener("pointermove", move);
+      svg.removeEventListener("pointerup", up);
+      svg.removeEventListener("pointercancel", cancel);
+    };
+  }, [size, c]);
 
   const shown = selected ?? peak;
   const shownCount = buckets[shown] ?? 0;
@@ -62,10 +77,6 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
           className="w-full max-w-[260px] cursor-grab touch-none select-none active:cursor-grabbing"
           role="img"
           aria-label={`Relógio de 24 horas. Hora com mais reproduções: ${peak}:00 UTC. ${selected !== null ? `Hora selecionada: ${selected}:00 UTC com ${shownCount} reproduções.` : ""}`}
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={() => { drag.current = null; }}
         >
           <circle cx={c} cy={c} r={outer} className="fill-none stroke-border" />
           <circle cx={c} cy={c} r={inner} className="fill-none stroke-border" />
