@@ -15,9 +15,12 @@ export function HourActivity({ buckets, size = 260 }: { buckets: number[]; size?
   const drag = useRef<{ startAngle: number; startRotation: number; moved: boolean } | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
+  // Round coordinates: server and browser trig differ by 1 ulp, and a mismatched
+  // attribute makes React leave the SSR subtree unhydrated (no event handlers).
+  const round = (n: number) => Math.round(n * 100) / 100;
   const pt = (h: number, rad: number) => {
     const a = ((h / 24) * 360 - 90 + rotation) * (Math.PI / 180);
-    return [c + Math.cos(a) * rad, c + Math.sin(a) * rad] as const;
+    return [round(c + Math.cos(a) * rad), round(c + Math.sin(a) * rad)] as const;
   };
 
   const pointerAngle = (e: ReactPointerEvent) => {
