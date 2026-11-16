@@ -25,28 +25,6 @@ export const Route = createFileRoute("/artist/$slug")({
   errorComponent: () => <NotFoundPage />,
 });
 
-/** Always fill 10 rows: in-range ranking, then all-time favourites, then catalog tracks (0 plays in range). */
-function topTenSongs(ranged: [string, number][], allTime: [string, number][], catalog: string[]): [string, number][] {
-  const out = ranged.slice(0, 10);
-  const seen = new Set(out.map(([t]) => t));
-  for (const t of [...allTime.map(([t]) => t), ...catalog]) {
-    if (out.length >= 10) break;
-    if (!seen.has(t)) { seen.add(t); out.push([t, 0]); }
-  }
-  return out;
-}
-
-/** Always fill 10 rows: in-range ranking, then all-time favourites, then catalog tracks (0 plays in range). */
-function topTenSongs(ranged: [string, number][], allTime: [string, number][], catalog: string[]): [string, number][] {
-  const out = ranged.slice(0, 10);
-  const seen = new Set(out.map(([t]) => t));
-  for (const t of [...allTime.map(([t]) => t), ...catalog]) {
-    if (out.length >= 10) break;
-    if (!seen.has(t)) { seen.add(t); out.push([t, 0]); }
-  }
-  return out;
-}
-
 function ArtistPage() {
   const { slug } = Route.useParams();
   const { range = "30d" } = Route.useSearch();
